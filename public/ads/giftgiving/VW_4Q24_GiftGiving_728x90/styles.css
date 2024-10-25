@@ -1,0 +1,124 @@
+:root {
+  --banner-width: 728px;
+  --banner-height: 90px;
+}
+
+/*  standard  */
+html,body,div,a,img,button {
+	margin:0;
+	padding:0;
+	border:0;
+	font-size:100%;
+	font:inherit;
+	vertical-align:baseline;
+}
+
+body {
+	font-family:sans-serif;
+	background:#fff;
+	overflow:hidden;
+	line-height:1;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+}
+div, img, button, svg {
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	display: block;
+	position: absolute;
+	top: 0; left: 0;
+	overflow:hidden;
+}
+#link {
+	cursor: pointer;
+}
+
+#container {
+	width: var(--banner-width);
+  height: var(--banner-height);
+	position:relative;
+	overflow:hidden;
+	background: #fff;
+}
+#border {
+	width: 100%;
+	height: 100%;
+	bottom: 0; right: 0;
+	border: 1px solid #001e50;
+	z-index: 100;
+}
+
+/* gift wrap */
+#gift-wrap {
+	width: 970px;
+	height: 600px;
+}
+
+#blue-box {
+	background: #001e50;
+}
+
+#img2a {
+	top: 100%;
+	height: 100px;
+}
+#img2b {
+	top: -100%;
+}
+
+/* special text wrappers */
+.txt-height-reset { height: var(--banner-height); }
+#txt1a-wrapper { height: 47px; }
+#txt1b-wrapper { height: 47px; }
+#txt2a-wrapper { height: 45px; }
+#txt2b-wrapper { height: 80px; }
+#txt2c-wrapper { height: 48px; }
+#txt2d-wrapper { height: 78px; }
+#txt3a-wrapper { height: 60px; }
+#txt3b-wrapper { height: 346px; }
+
+/*  text  */
+.sprite {
+	background-image: url("img/sprite.svg");
+	background-size: 3000px 3000px;
+}
+
+#txt1a { background-position: 0 0; }
+#txt1b { background-position: -970px 0; }
+#txt1c { background-position: -1940px 0; }
+#txt2a { background-position: 0 -600px; }
+#txt2b { background-position: -970px -600px; }
+#txt2c { background-position: 0 -850px; }
+#txt2d { background-position: -970px -850px; }
+#logo { background-position: 0 -1200px; }
+#txt3a { background-position: -970px -1200px; }
+#txt3b { background-position: -1940px -1200px; }
+#cta-text { background-position: 0 -1450px; }
+
+/*  What starts out hidden  */
+#logo,#txt1a,#txt1b,#txt1c,#txt2a,#txt2b,#txt2c,#txt2d,#txt2e,#txt3a,#txt3b,
+#blue-box,#img2a,#img2b,#img3,#img4,#img5,#img6,#img7,#img8,#img9,#img10,
+#cta-hover-wrapper,#cta-text,#legal-cta-button {
+	opacity:0;
+}
+
+/*  cta  */
+#cta-button {
+	background-color: #fff;
+	width: 163px;
+	height: 47px;
+	top: 22px;
+	left: 545px;
+	border-radius: 23px;
+	transform-origin: 50% 50%;
+}
+
+/*  link hover effect  */
+#link #cta-hover-wrapper {
+	transform-origin: 626px 45px;
+	transition: transform 0.05s ease-in-out;
+}
+#link:hover #cta-hover-wrapper {
+	transform: scale(0.97);
+}
+

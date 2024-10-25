@@ -1,0 +1,65 @@
+---
+import generateAdList from '@utils/generateAdList';
+
+interface Ad {
+  name: string;
+  path: string;
+}
+interface IframeProps {
+	id: string;
+	width: string;
+	height: string;
+}
+interface Props {
+	title: string;
+	suiteData: {
+		basePath: string;
+		filename: string;
+		sizes: string[];
+	};
+}
+
+const { title, suiteData } = Astro.props;
+
+const adList = generateAdList(suiteData);
+
+---
+
+<div class="ad-suite">
+  <div class="ad-list">
+    <ul>
+      {adList.map(ad => (
+        <li>
+          <a href={`#${ad.name}`} data-ad-path={ad.path}>{ad.name}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+	<div slot="display">
+    <iframe id="ad-frame" class="ad-frame" width="100%" height="600px" scrolling="yes"></iframe>
+  </div>
+</div>
+
+<style>
+	.ad-frame {
+		border: none;
+		overflow: auto;
+		-webkit-overflow-scrolling: touch;
+		border: none;
+	}
+</style>
+
+<script>
+	document.querySelectorAll('a[data-ad-path]').forEach(link => {
+		link.addEventListener('click', (e) => {
+			e.preventDefault();
+			const path = link.getAttribute('data-ad-path');
+			const adFrame = document.getElementById('ad-frame');
+			if (adFrame instanceof HTMLIFrameElement) {
+				adFrame.src = path;
+			}
+		});
+	});
+</script>
+

@@ -1,0 +1,321 @@
+:root {
+  --banner-width: 300px;
+  --banner-height: 250px;
+}
+
+/*  standard  */
+html,body,div,a,img,button {
+	margin:0;
+	padding:0;
+	border:0;
+	font-size:100%;
+	font:inherit;
+	vertical-align:baseline;
+}
+
+body {
+	font-family:sans-serif;
+	background:#fff;
+	overflow:hidden;
+	line-height:1;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+}
+div, img, button, svg {
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	display: block;
+	position: absolute;
+	top: 0; left: 0;
+	overflow:hidden;
+}
+#link {
+	cursor: pointer;
+}
+
+#container {
+	width: var(--banner-width);
+  height: var(--banner-height);
+	position:relative;
+	overflow:hidden;
+	background: #fff;
+}
+#border {
+	width: 100%;
+	height: 100%;
+	bottom: 0; right: 0;
+	border: 1px solid #001e50;
+	z-index: 100;
+}
+
+/* frame 2 images */
+#img2a-wrapper, #img2b-wrapper {
+	width: 147px;
+	height: 147px;
+}
+#img2b-wrapper { left: auto; right: 0; }
+
+/* lines and hiding 3rd frame */
+.line {
+	height: 4px;
+	background: #00b0f0;
+}
+#line1 { top: 7px; }
+#line2 { top: 235px; }
+
+#txt3, #frame2-overlay {
+	height: 0;
+	top: 154px;
+}
+#txt3-inner {
+	height: var(--banner-height);
+	top: -154px;
+}
+#frame2-overlay-inner {
+	opacity: 0;
+	background: #fff;
+}
+
+/* special text wrappers */
+.txt-height-reset { height: var(--banner-height); }
+#txt1a-wrapper { height: 44px; }
+#txt1b-wrapper { height: 73px; }
+#txt2a-wrapper { height: 202px; }
+#txt2b-wrapper { height: 234px; }
+#txt3a-wrapper { height: 50px; }
+#txt3b-wrapper { height: 71px; }
+#txt3c-wrapper { height: 89px; }
+#txt3d-wrapper { height: 106px; }
+
+/*  text  */
+.sprite {
+	background-image: url("img/sprite.svg");
+	background-size: 3000px 3000px;
+}
+
+#logo { background-position: 0 0; }
+#txt1a { background-position: -300px 0; }
+#txt1b { background-position: -600px 0; }
+#txt1c { background-position: -900px 0; }
+#txt2a { background-position: 0 -600px; }
+#txt2b { background-position: -300px -600px; }
+#txt3a { background-position: 0 -1200px; }
+#txt3b { background-position: -300px -1200px; }
+#txt3c { background-position: -600px -1200px; }
+#txt3d { background-position: -900px -1200px; }
+#txt3e { background-position: -1200px -1200px; }
+#cta-text { background-position: -1500px -1200px; }
+
+
+/*  What starts out hidden  */
+#logo,#txt1a,#txt1b,#txt1c,
+#txt2a,#txt2b,
+#txt3a,#txt3b,#txt3c,#txt3d,#txt3e,
+#line1,#line2,
+#img2a-wrapper, #img2b-wrapper,
+#cta-hover-wrapper,#cta-text,#legal-cta-button {
+	opacity:0;
+}
+
+/*  cta  */
+#cta-button {
+	background-color: #001e50;
+	width: 121px;
+	height: 35px;
+	left: 17px;
+	top: 141px;
+	border-radius: 17px;
+	transform-origin: 50% 50%;
+}
+
+/*  link hover effect  */
+#link #cta-hover-wrapper {
+	transform-origin: 77px 158px;
+	transition: transform 0.05s ease-in-out;
+}
+#link:hover #cta-hover-wrapper {
+	transform: scale(0.97);
+}
+
+/*  legal  */
+.live-text {
+	font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+}
+.button-reset {
+	border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: white;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+	padding: 0;
+	margin: 0;
+}
+#legal-cta-button {
+	color: #001e50;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	width: 125px;
+	height: 20px;
+	left: 12px;
+	top: 215px;
+	z-index: 200;
+	font-size: 7px;
+	text-align: left;
+	overflow: visible;
+}
+.legal-cta-button-hoverable {
+	text-decoration: underline;
+}
+#legal-cta-button:hover .legal-cta-button-hoverable {
+	opacity: 0.75;
+}
+#container .superscript {
+	vertical-align: super;
+	font-size: 0.7em;
+}
+#container .legal-overlay-text  .superscript {
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+#legal-overlay {
+	position:absolute;
+	top: -100%;
+	left:0;
+	width:100%;
+	background:white;
+	border: 1px solid black;
+	z-index:300;
+	padding: 18px;
+}
+#legal-overlay-inner {
+	left: 9px;
+	width: 244px;
+	height: 250px;
+	padding-right: 20px;
+}
+.legal-overlay-text {
+	position: relative;
+	color: black;
+	font-size:9px;
+	line-height:1.4;
+	padding: 0 0 0 1em;
+	margin: 15px 0;
+}
+#legal-close-button {
+	width: 30px;
+	height: 30px;
+	left: auto;
+	right: 0;
+	z-index: 400;
+	color: black;
+}
+#legal-close-button:hover {
+	opacity: 0.75;
+}
+
+/*
+ * Perfect Scrollbar Styles
+ */
+ .ps {
+  overflow: hidden !important;
+  overflow-anchor: none;
+  -ms-overflow-style: none;
+  touch-action: auto;
+  -ms-touch-action: auto;
+}
+
+/*
+ * Scrollbar rail styles
+ */
+.ps__rail-x {
+  display: none;
+  opacity: 0;
+  transition: background-color .2s linear, opacity .2s linear;
+  -webkit-transition: background-color .2s linear, opacity .2s linear;
+  height: 15px;
+  /* there must be 'bottom' or 'top' for ps__rail-x */
+  bottom: 0px;
+  /* please don't change 'position' */
+  position: absolute;
+}
+
+.ps__rail-y {
+  display: none;
+  opacity: 1;
+  transition: background-color .2s linear, opacity .2s linear;
+  -webkit-transition: background-color .2s linear, opacity .2s linear;
+  width: 7px;
+  /* there must be 'right' or 'left' for ps__rail-y */
+	left: auto;
+  right: 0;
+  /* please don't change 'position' */
+  position: absolute;
+}
+
+.ps--active-x > .ps__rail-x,
+.ps--active-y > .ps__rail-y {
+  display: block;
+  background-color: transparent;
+}
+
+.ps:hover > .ps__rail-x,
+.ps:hover > .ps__rail-y,
+.ps--focus > .ps__rail-x,
+.ps--focus > .ps__rail-y,
+.ps--scrolling-x > .ps__rail-x,
+.ps--scrolling-y > .ps__rail-y {
+  opacity: 0.6;
+}
+
+.ps .ps__rail-x:hover,
+.ps .ps__rail-y:hover,
+.ps .ps__rail-x:focus,
+.ps .ps__rail-y:focus,
+.ps .ps__rail-x.ps--clicking,
+.ps .ps__rail-y.ps--clicking {
+  background-color: #eee;
+  opacity: 0.9;
+}
+
+/*
+ * Scrollbar thumb styles
+ */
+.ps__thumb-x {
+  background-color: #aaa;
+  border-radius: 6px;
+  transition: background-color .2s linear, height .2s ease-in-out;
+  -webkit-transition: background-color .2s linear, height .2s ease-in-out;
+  height: 6px;
+  /* there must be 'bottom' for ps__thumb-x */
+  bottom: 2px;
+  /* please don't change 'position' */
+  position: absolute;
+}
+
+.ps__thumb-y {
+  background-color: #aaa;
+  border-radius: 6px;
+  transition: background-color .2s linear, width .2s ease-in-out;
+  -webkit-transition: background-color .2s linear, width .2s ease-in-out;
+  width: 6px;
+  /* there must be 'right' for ps__thumb-y */
+  right: 2px;
+  /* please don't change 'position' */
+  position: absolute;
+}
+
+/* MS supports */
+@supports (-ms-overflow-style: none) {
+  .ps {
+    overflow: auto !important;
+  }
+}
+
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+  .ps {
+    overflow: auto !important;
+  }
+}
