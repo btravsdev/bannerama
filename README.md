@@ -1,5 +1,8 @@
 # Bannerama
 
+"rama" is anoun suffix meaning "sight, view, spectacular display or instance of," 1824, abstracted from panorama (q.v.), ultimately from Greek horama "sight, spectacle, that which is seen."
+https://www.etymonline.com/search?q=-rama
+
 This is verion 2.0 of the (less excitingly named) HZ ad review - https://github.com/hzdg/ad-review. Though this is a complete rewrite, it is still built on Astro.  
 
 ## 🚀 Project Structure

@@ -1,9 +1,13 @@
 ---
 import generateAdList from '@utils/generateAdList';
+import AdNavigation from '@components/AdNavigation/index.astro';
+import DummyBrowser from '@components/DummyBrowser/index.astro';
 
-interface Ad {
+export interface Ad {
   name: string;
   path: string;
+	width: number | null;
+	height: number | null;
 }
 interface IframeProps {
 	id: string;
@@ -19,29 +23,23 @@ interface Props {
 	};
 }
 
-const { title, suiteData } = Astro.props;
+const { suiteData } = Astro.props;
 
 const adList = generateAdList(suiteData);
 
 ---
-
 <div class="ad-suite">
-  <div class="ad-list">
-    <ul>
-      {adList.map(ad => (
-        <li>
-          <a href={`#${ad.name}`} data-ad-path={ad.path}>{ad.name}</a>
-        </li>
-      ))}
-    </ul>
-  </div>
+	<AdNavigation adList={adList} />
 
-	<div slot="display">
-    <iframe id="ad-frame" class="ad-frame" width="100%" height="600px" scrolling="yes"></iframe>
-  </div>
+	<DummyBrowser>
+    <iframe id="ad-frame" class="ad-frame" width="auto" height="auto"></iframe>
+  </DummyBrowser>
 </div>
 
 <style>
+	.ad-suite {
+		position: relative;
+	}
 	.ad-frame {
 		border: none;
 		overflow: auto;
@@ -51,15 +49,21 @@ const adList = generateAdList(suiteData);
 </style>
 
 <script>
-	document.querySelectorAll('a[data-ad-path]').forEach(link => {
-		link.addEventListener('click', (e) => {
-			e.preventDefault();
-			const path = link.getAttribute('data-ad-path');
-			const adFrame = document.getElementById('ad-frame');
-			if (adFrame instanceof HTMLIFrameElement) {
-				adFrame.src = path;
-			}
-		});
-	});
+  document.querySelectorAll('a[data-ad-path]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const path = link.getAttribute('data-ad-path');
+      const width = link.getAttribute('data-ad-width');
+      const height = link.getAttribute('data-ad-height');
+      const adFrame = document.getElementById('ad-frame');
+      
+      if (adFrame instanceof HTMLIFrameElement) {
+        adFrame.src = path;
+				console.log(width, height);
+        if (width) adFrame.width = `${width}px`;
+        if (height) adFrame.height = `${height}px`;
+      }
+    });
+  });
 </script>
 
