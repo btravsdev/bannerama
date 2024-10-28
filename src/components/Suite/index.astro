@@ -8,6 +8,7 @@ export interface Ad {
   path: string;
 	width: number | null;
 	height: number | null;
+	sizeName: string;
 }
 interface IframeProps {
 	id: string;
@@ -39,6 +40,8 @@ const adList = generateAdList(suiteData);
 <style>
 	.ad-suite {
 		position: relative;
+		height: 100%;
+		min-height: 100vh;
 	}
 	.ad-frame {
 		border: none;
@@ -53,6 +56,7 @@ const adList = generateAdList(suiteData);
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const path = link.getAttribute('data-ad-path');
+      const sizeName = link.getAttribute('data-ad-size');
       const width = link.getAttribute('data-ad-width');
       const height = link.getAttribute('data-ad-height');
       const adFrame = document.getElementById('ad-frame');
@@ -63,6 +67,17 @@ const adList = generateAdList(suiteData);
         if (width) adFrame.width = `${width}px`;
         if (height) adFrame.height = `${height}px`;
       }
+
+			// set the active class on the link
+			link.classList.add('active');
+
+			//remove active class from all other links
+			document.querySelectorAll('a[data-ad-path]').forEach(link => {
+				if (link !== this) link.classList.remove('active');
+			});
+
+			//add sizeName to the ad-suite div
+			document.querySelector('.ad-suite').setAttribute('data-ad-size', sizeName);
     });
   });
 </script>

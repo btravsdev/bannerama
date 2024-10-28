@@ -1,29 +1,29 @@
 ---
-//props that are the class of the wrapper
-const { wrapperClass } = Astro.props;
 ---
-<div class={`dummy-browser-wrapper ${wrapperClass}`}>
+<div class="dummy-browser-wrapper">
   <div class="dummy-browser">
     <div class="dummy-grid dummy-grid--filled">
       <slot />
-      <div class="dummy-grid__item"></div>
-      <div class="dummy-grid__item"></div>
-      <div class="dummy-grid__item"></div>
-      <div class="dummy-grid__item"></div>
+      <div class="dummy-grid__item dummy1"></div>
+      <div class="dummy-grid__item dummy2"></div>
+      <div class="dummy-grid__item dummy3"></div>
+      <div class="dummy-grid__item dummy4"></div>
     </div>
   </div>
 </div>
 
-<style>
+<style is:global>
 .dummy-browser-wrapper {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 2rem 4rem;
 }
 .dummy-browser {
+  width: 100%;
+  max-width: calc(970px + 3rem);
   position: relative;
   border-top: 30px solid rgba(181, 183, 188, 0.6);
   border-bottom: 10px solid rgba(181, 183, 188, 0.6);
@@ -41,42 +41,142 @@ const { wrapperClass } = Astro.props;
     box-shadow: 20px 0 0 #fdeaa2, 40px 0 0 #d7edb4;
   }
 }
-.dummy-header {
-  display: block;
-  height: 4em;
-  background: rgba(181, 183, 188, 0.3);
-}
 .dummy-grid {
   display: flex;
   flex-wrap: wrap;
-  padding: 2.5em 2em;
+  justify-content: center;
+  padding: 1.5rem;
   background: rgba(181, 183, 188, 0.1);
+  row-gap: 1rem;
+  column-gap: 1rem;
 }
 .dummy-grid__item {
   position: relative;
-  float: left;
-  margin: 0 2% 2em;
-  width: 21%;
-  height: 250px;
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    width: 100%;
-  }
-  &::before {
-    top: 0;
-    height: 70%;
-    background: rgba(181, 183, 188, 0.3);
-    -webkit-transition: background 0.5s;
-    transition: background 0.5s;
-  }
-  &::after {
-    top: 80%;
-    height: 15%;
-    border-top: 10px solid rgba(181, 183, 188, 0.3);
-    border-bottom: 10px solid rgba(181, 183, 188, 0.3);
-  }
+  background: rgba(181, 183, 188, 0.3);
+}
+.ad-suite[data-ad-size="size_not-available"] .dummy-grid__item {
+  opacity: 0;
+  display: none;
+}
+.ad-suite[data-ad-size]:not([data-ad-size="size_not-available"]) .dummy-grid__item {
+  flex: 0 0 auto;
+}
+
+/* medium rectangle and large rectangle styles */
+.ad-suite[data-ad-size="medium_rectangle"] .dummy1,
+.ad-suite[data-ad-size="large_rectangle"] .dummy1 {
+  width: calc(20% - 0.5rem);
+  height: 50px;
+  order: 1;
+}
+.ad-suite[data-ad-size="medium_rectangle"] .dummy2,
+.ad-suite[data-ad-size="large_rectangle"] .dummy2 {
+  width: calc(80% - 0.5rem);
+  height: 50px;
+  order: 2;
+}
+.ad-suite[data-ad-size="medium_rectangle"] .dummy-grid__item.dummy3,
+.ad-suite[data-ad-size="large_rectangle"] .dummy-grid__item.dummy3 {
+  flex: 1 1 auto;
+  height: auto;
+  order: 3;
+}
+.ad-suite[data-ad-size="medium_rectangle"] .ad-frame,
+.ad-suite[data-ad-size="large_rectangle"] .ad-frame {
+  order: 4;
+}
+.ad-suite[data-ad-size="medium_rectangle"] .dummy4,
+.ad-suite[data-ad-size="large_rectangle"] .dummy4 {
+  width: 100%;
+  height: 50px;
+  order: 5;
+}
+
+/* leaderboard styles */
+.ad-suite[data-ad-size="leaderboard"] .ad-frame {
+  align-self: center;
+  order: -1;
+}
+.ad-suite[data-ad-size="leaderboard"] .dummy1 {
+  width: calc(60% - 0.5rem);
+  height: 50px;
+}
+.ad-suite[data-ad-size="leaderboard"] .dummy2 {
+  width: calc(40% - 0.5rem);
+  height: 50px;
+}
+.ad-suite[data-ad-size="leaderboard"] .dummy3 {
+  width: calc(40% - 0.5rem);
+  height: 100px;
+}
+.ad-suite[data-ad-size="leaderboard"] .dummy4 {
+  width: calc(60% - 0.5rem);
+  height: 100px;
+}
+
+/* billboard styles */
+.ad-suite[data-ad-size="billboard"] .ad-frame {
+  align-self: center;
+  order: 1;
+}
+.ad-suite[data-ad-size="billboard"] .dummy1,
+.ad-suite[data-ad-size="billboard"] .dummy2,
+.ad-suite[data-ad-size="billboard"] .dummy3,
+.ad-suite[data-ad-size="billboard"] .dummy4 {
+  width: 100%;
+  height: 60px;
+}
+
+/* mobile_banner andmobile_leaderboard styles */
+.ad-suite[data-ad-size="mobile_banner"] .dummy1,
+.ad-suite[data-ad-size="mobile_leaderboard"] .dummy1,
+.ad-suite[data-ad-size="mobile_banner"] .dummy2,
+.ad-suite[data-ad-size="mobile_leaderboard"] .dummy2 {
+  width: 100%;
+  height: 30px;
+  order: -1;
+}
+.ad-suite[data-ad-size="mobile_banner"] .ad-frame,
+.ad-suite[data-ad-size="mobile_leaderboard"] .ad-frame {
+  order: 0;
+}
+.ad-suite[data-ad-size="mobile_banner"] .dummy3,
+.ad-suite[data-ad-size="mobile_leaderboard"] .dummy3,
+.ad-suite[data-ad-size="mobile_banner"] .dummy4,
+.ad-suite[data-ad-size="mobile_leaderboard"] .dummy4 {
+  width: 100%;
+  height: 30px;
+  order: 1;
+}
+
+/* wide_skyscraper, skyscraper and half_page styles */
+.ad-suite[data-ad-size="wide_skyscraper"] .dummy-grid,
+.ad-suite[data-ad-size="skyscraper"] .dummy-grid,
+.ad-suite[data-ad-size="half_page"] .dummy-grid {
+  display: grid;
+}
+.ad-suite[data-ad-size="wide_skyscraper"] .dummy-grid { grid-template-columns: 1fr 160px; }
+.ad-suite[data-ad-size="skyscraper"] .dummy-grid  { grid-template-columns: 1fr 120px; }
+.ad-suite[data-ad-size="half_page"] .dummy-grid { grid-template-columns: 1fr 300px; }
+.ad-suite[data-ad-size="wide_skyscraper"] .dummy1,
+.ad-suite[data-ad-size="skyscraper"] .dummy1,
+.ad-suite[data-ad-size="half_page"] .dummy1,
+.ad-suite[data-ad-size="wide_skyscraper"] .dummy2,
+.ad-suite[data-ad-size="skyscraper"] .dummy2,
+.ad-suite[data-ad-size="half_page"] .dummy2,
+.ad-suite[data-ad-size="wide_skyscraper"] .dummy3,
+.ad-suite[data-ad-size="skyscraper"] .dummy3,
+.ad-suite[data-ad-size="half_page"] .dummy3, 
+.ad-suite[data-ad-size="wide_skyscraper"] .dummy4,
+.ad-suite[data-ad-size="skyscraper"] .dummy4,
+.ad-suite[data-ad-size="half_page"] .dummy4 {
+  height: 100px;
+  grid-column: 1;
+}
+.ad-suite[data-ad-size="wide_skyscraper"] .ad-frame,
+.ad-suite[data-ad-size="skyscraper"] .ad-frame,
+.ad-suite[data-ad-size="half_page"] .ad-frame {
+  grid-column: 2;
+  grid-row: 1 / span 5;
 }
 </style>

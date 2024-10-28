@@ -9,6 +9,7 @@ const { adList } = Astro.props;
           class="ad-list__link"
           href={`#${ad.name}`} 
           data-ad-path={ad.path}
+          data-ad-size={ad.sizeName}
           data-ad-width={ad.width}
           data-ad-height={ad.height}
         >{ad.name}</a>
@@ -23,6 +24,7 @@ const { adList } = Astro.props;
     top: 1rem;
     background-color: white;
     padding: 1rem;
+    z-index: 100;
   }
   .ad-list__list {
     list-style: none;
