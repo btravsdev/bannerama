@@ -31,9 +31,8 @@ const adList = generateAdList(suiteData);
 ---
 <div class="ad-suite">
 	<AdNavigation adList={adList} />
-
 	<DummyBrowser>
-    <iframe id="ad-frame" class="ad-frame" width="auto" height="auto"></iframe>
+    <iframe id="ad-frame" class="ad-frame" width="100%" height="100%"></iframe>
   </DummyBrowser>
 </div>
 
@@ -63,7 +62,6 @@ const adList = generateAdList(suiteData);
       
       if (adFrame instanceof HTMLIFrameElement) {
         adFrame.src = path;
-				console.log(width, height);
         if (width) adFrame.width = `${width}px`;
         if (height) adFrame.height = `${height}px`;
       }
