@@ -6,9 +6,9 @@ import DummyBrowser from '@components/DummyBrowser/index.astro';
 export interface Ad {
   name: string;
   path: string;
-	width: number | null;
-	height: number | null;
-	sizeName: string;
+  width: number | null;
+  height: number | null;
+  sizeName: string;
 }
 interface IframeProps {
 	id: string;
@@ -29,7 +29,7 @@ const { suiteData } = Astro.props;
 const adList = generateAdList(suiteData);
 
 ---
-<div class="ad-suite">
+<div id="ad-suite" class="ad-suite">
 	<AdNavigation adList={adList} />
 	<DummyBrowser>
     <iframe id="ad-frame" class="ad-frame" width="100%" height="100%"></iframe>
@@ -41,6 +41,9 @@ const adList = generateAdList(suiteData);
 		position: relative;
 		height: 100%;
 		min-height: 100vh;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
 	}
 	.ad-frame {
 		border: none;
@@ -51,31 +54,65 @@ const adList = generateAdList(suiteData);
 </style>
 
 <script>
+  import gsap from 'gsap';
+
+  // Function to load ad
+  function loadAd(path: string, width: string | null, height: string | null, sizeName: string) {
+    const adFrame = document.getElementById('ad-frame');
+    const browserWrapper = document.getElementById('dummy-browser-wrapper');
+    
+    if (adFrame instanceof HTMLIFrameElement && browserWrapper) {
+      // First timeline: collapse browserWrapper
+      gsap.to(browserWrapper, {
+        maxHeight: 0,
+        duration: 0.25,
+        onComplete: () => {
+					// Update UI state
+					document.querySelector('.ad-suite').setAttribute('data-ad-size', sizeName);
+
+          // Update iframe attributes
+          adFrame.src = path;
+          if (width) adFrame.width = `${width}px`;
+          if (height) adFrame.height = `${height}px`;
+          
+          // Wait a tiny bit for the iframe to start loading
+          setTimeout(() => {
+            // Second timeline: expand browserWrapper
+            gsap.to(browserWrapper, {
+              maxHeight: '100vh',
+              duration: 0.25
+            });
+          }, 100);
+        }
+      });
+    }
+    document.querySelectorAll('a[data-ad-path]').forEach(link => {
+      link.classList.toggle('active', link.getAttribute('data-ad-path') === path);
+    });
+  }
+
+  // Load first ad on page load
+  const firstAdLink = document.querySelector('a[data-ad-path]');
+  if (firstAdLink) {
+    loadAd(
+      firstAdLink.getAttribute('data-ad-path'),
+      firstAdLink.getAttribute('data-ad-width'),
+      firstAdLink.getAttribute('data-ad-height'),
+      firstAdLink.getAttribute('data-ad-size')
+    );
+    firstAdLink.classList.add('active');
+  }
+
+  // Click handler for ad links
   document.querySelectorAll('a[data-ad-path]').forEach(link => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      const path = link.getAttribute('data-ad-path');
-      const sizeName = link.getAttribute('data-ad-size');
-      const width = link.getAttribute('data-ad-width');
-      const height = link.getAttribute('data-ad-height');
-      const adFrame = document.getElementById('ad-frame');
-      
-      if (adFrame instanceof HTMLIFrameElement) {
-        adFrame.src = path;
-        if (width) adFrame.width = `${width}px`;
-        if (height) adFrame.height = `${height}px`;
-      }
-
-			// set the active class on the link
-			link.classList.add('active');
-
-			//remove active class from all other links
-			document.querySelectorAll('a[data-ad-path]').forEach(link => {
-				if (link !== this) link.classList.remove('active');
-			});
-
-			//add sizeName to the ad-suite div
-			document.querySelector('.ad-suite').setAttribute('data-ad-size', sizeName);
+      loadAd(
+        link.getAttribute('data-ad-path'),
+        link.getAttribute('data-ad-width'),
+        link.getAttribute('data-ad-height'),
+        link.getAttribute('data-ad-size')
+      );
     });
   });
 </script>

@@ -1,6 +1,7 @@
 ---
+const currentYear = new Date().getFullYear();
 ---
-<div class="header hidden">
+<div class="header">
   <button id="toggle-header" data-toggle-header class="notorious-icon-button">
     <span class="notorious-icon-inner">
       <svg class="notorious-icon-to-logo" xmlns="http://www.w3.org/2000/svg" width="353" height="49" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 353 49">
@@ -20,12 +21,22 @@
       </svg>
     </span>
   </button>
+
+  <div class="header-content">
+    <nav>
+      <a href="https://notorious111.com/">notorious111.com</a>
+      <a href="https://www.linkedin.com/company/notorious111studio/">LinkedIn</a>
+      <a href="https://www.instagram.com/notorious111studio">Instagram</a>
+    </nav>
+    <p>© {currentYear} Notorious111. All rights reserved.</p>
+  </div>
 </div>
 
 <script>
   import gsap from 'gsap';
 
   const header = document.querySelector('.header');
+  const headerContent = document.querySelector('.header-content');
   const clipRect = document.querySelector('#clip-rect');
   const letters = document.querySelector('#letters');
   const button = document.querySelector('#toggle-header');
@@ -34,14 +45,15 @@
 
   gsap.set(letters, { svgOrigin: "297.5 49", scale: 0.9684})
 
-  const tween = gsap.timeline();
+  const tween = gsap.timeline({ paused: true });
   tween
-  .to(header, { width: "60%", backgroundColor: "rgb(0, 0, 0, 1)", duration: 0.3, ease: "power2.inOut" }, 'start')
+  .to(header, { width: "60%", backgroundColor: "rgb(0, 0, 0, 1)", duration: 0.3, ease: "power2.inOut", onStart: () => header.classList.add('shown'), onReverseComplete: () => header.classList.remove('shown') }, 'start')
   .to(clipRect, { width: 297.5, x: -297.5, duration: 0.3, ease: "power2.inOut"}, 'start')
   .to(letters, { x: -297.5, scale: 1, duration: 0.3, ease: "power2.inOut"}, 'start')
   .to(button, { x: "2rem", y: "1.75rem", width: 353, duration: 0.3, ease: "power2.inOut" }, 'start')
   .to(tenAndHundreds, { x: -19.692, duration: 0.4, ease: "power2.inOut" }, 'start')
   .to(hundred, { x: -19.692, duration: 0.4, ease: "power2.inOut" }, 'start')
+  .to(headerContent, { opacity: 1, display: 'flex', duration: 0.3, ease: "power2.inOut" }, 'start')
 
   document.querySelector('[data-toggle-header]')?.addEventListener('click', () => {
     tween.reversed() ? tween.play() : tween.reverse();
@@ -58,11 +70,13 @@
   left: 0;
   background-color: rgb(0, 0, 0, 0);
   pointer-events: none;
+  display: flex;
+  flex-direction: column;
 }
 .notorious-icon-button {
   pointer-events: auto;
   background-color: transparent;
-  color: #c8c8c8;
+  color: #C6CAC6;
   width: 56px;
   height: 49px;
   position: relative;
@@ -88,8 +102,28 @@
 }
 /* toggled open styles */
 .header.shown {
-  width: 60%;
-  background-color: rgb(0, 0, 0, 1);
+  pointer-events: auto;
+}
+
+.header-content {
+  color: #C6CAC6;
+  pointer-events: auto;
+  display: none;
+  opacity: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 7rem 3rem 2rem;
+  flex: 1;
+}
+.header-content a {
+  color: #C6CAC6;
+}
+.header-content nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.header.shown .header-content {
   pointer-events: auto;
 }
 

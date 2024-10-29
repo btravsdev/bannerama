@@ -1,5 +1,5 @@
 ---
-import Layout from '@layouts/Layout.astro';
+import SuiteLayout from '@layouts/SuiteLayout.astro';
 import Suite from '@components/Suite/index.astro';
 const suiteData = {
   basePath: 'accrebate',
@@ -7,6 +7,6 @@ const suiteData = {
   sizes: ['300x250', '728x90', '300x600', '336x280', '970x250', '320x50']
 };
 ---
-<Layout title="VW">
+<SuiteLayout title="VW Accessories Rebate">
 	<Suite title="Ad Display" {suiteData} />
-</Layout>
+</SuiteLayout>

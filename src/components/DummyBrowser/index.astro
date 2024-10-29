@@ -1,13 +1,15 @@
 ---
 ---
-<div class="dummy-browser-wrapper">
+<div id="dummy-browser-wrapper" class="dummy-browser-wrapper">
   <div class="dummy-browser">
-    <div class="dummy-browser__inner">
-      <slot />
-      <div class="dummy-grid__item dummy1"></div>
-      <div class="dummy-grid__item dummy2"></div>
-      <div class="dummy-grid__item dummy3"></div>
-      <div class="dummy-grid__item dummy4"></div>
+    <div class="dummy-browser__scrollable">
+      <div id="dummy-browser__inner" class="dummy-browser__inner">
+        <slot />
+        <div class="dummy-grid__item dummy1"></div>
+        <div class="dummy-grid__item dummy2"></div>
+        <div class="dummy-grid__item dummy3"></div>
+        <div class="dummy-grid__item dummy4"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -18,29 +20,33 @@
   height: 100%;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 2rem 1.5rem;
+  align-items: start;
+  overflow: hidden;
+  flex: 1;
+  margin-top: 5rem;
 }
 .dummy-browser {
   width: 100%;
   max-width: calc(970px + 3rem);
   position: relative;
-  border-top: 30px solid rgba(181, 183, 188, 0.6);
-  border-bottom: 10px solid rgba(181, 183, 188, 0.6);
+  border-top: 30px solid #A5A8A5;
+  border-bottom: 10px solid #A5A8A5;
   border-radius: 10px 10px 0 0;
   background-color: white;
-  overflow: scroll;
-  &:before {
-    content: '';
-    position: absolute;
-    top: -20px;
-    left: 15px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #fdb0ad;
-    box-shadow: 20px 0 0 #fdeaa2, 40px 0 0 #d7edb4;
-  }
+}
+.dummy-browser::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 15px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fdb0ad;
+  box-shadow: 20px 0 0 #fdeaa2, 40px 0 0 #d7edb4;
+}
+.dummy-browser__scrollable {
+  overflow: auto;
 }
 .dummy-browser__inner {
   width: 100%;
@@ -48,7 +54,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  padding: 1rem;
+  padding: 1.5rem 1rem 2rem;
 }
 .dummy-grid__item {
   position: relative;
