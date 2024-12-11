@@ -1,0 +1,12 @@
+---
+import SuiteLayout from '@layouts/SuiteLayout.astro';
+import Suite from '@components/Suite/index.astro';
+const suiteData = {
+  basePath: 'nsp1q2025',
+  filename: 'VW1Q25_NSP_',
+  sizes: ['300x250']
+};
+---
+<SuiteLayout title="VW NSP 1Q25">
+	<Suite title="Ad Display" {suiteData} />
+</SuiteLayout>
