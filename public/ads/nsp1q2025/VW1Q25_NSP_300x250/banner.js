@@ -71,6 +71,7 @@ function frame3() {
 		.to("#txt3b", { y: 0 }, 'txt3+=0.5')
 	return tl;
 };
+
 function frame4() {
 	var tl = gsap.timeline({ defaults: { duration: 0.75, ease: "power1.inOut" }})
 	tl

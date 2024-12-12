@@ -1,0 +1,140 @@
+/*  standard  */
+html,body,div,a,img,button {
+	margin:0;
+	padding:0;
+	border:0;
+	font-size:100%;
+	font:inherit;
+	vertical-align:baseline;
+}
+
+body {
+	font-family:sans-serif;
+	background:#fff;
+	overflow:hidden;
+	line-height:1;
+	width:300px;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+}
+div, img, button, svg {
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	display: block;
+	position: absolute;
+	top: 0; left: 0;
+	overflow:hidden;
+}
+#link {
+	cursor: pointer;
+}
+
+#container {
+	position:relative;
+	overflow:hidden;
+	width:300px;
+  height:250px;
+	background: #001e50;
+}
+#border {
+	width: 100%;
+	height: 100%;
+	bottom: 0; right: 0;
+	border: 1px solid #001e50;
+	z-index: 100;
+}
+
+/* Logo */
+#logo-vertical {
+	height: 250px;
+	top: auto;
+	bottom: 0;
+}
+
+/* Special */
+#txt2 {
+	width: 417px;
+	left: 300px;
+	background: #a9e3ff;
+}
+#txt2 #logo-horizontal {
+	width: 300px;
+}
+#txt2 #txt2a, #txt2 #txt2b, #txt2 #txt2c,
+#txt2 #devices, #txt2 #phone-wrapper {
+	width: 300px;
+	left: auto;
+	right: 0;
+}
+#container .wrap-line1 > div, #container .wrap-line2 > div, #container .wrap-line3 > div, #container .wrap-line4 > div { height: 250px; }
+#txt1 .wrap-line1, #txt1 .wrap-line2, #txt1 .wrap-line3 { height: 28px; }
+#txt1 .wrap-line1 { top: 180px; }
+#txt1 .wrap-line1 > div { top: -180px; }
+#txt1 .wrap-line2 { top: 208px; }
+#txt1 .wrap-line2 > div { top: -208px; }
+
+#txt2 .wrap-line1, #txt2 .wrap-line2, #txt2 .wrap-line3 { height: 28px; }
+#txt2 .wrap-line1 { top: 14px; }
+#txt2 .wrap-line1 > div { top: -14px; }
+#txt2 .wrap-line2 { top: 38px; }
+#txt2 .wrap-line2 > div { top: -38px; }
+
+#txt3 .wrap-line1, #txt3 .wrap-line2, #txt3 .wrap-line3, #txt3 .wrap-line4 { height: 28px; }
+#txt3 .wrap-line1 { top: 184px; }
+#txt3 .wrap-line1 > div { top: -184px; }
+#txt3 .wrap-line2 { top: 208px; }
+#txt3 .wrap-line2 > div { top: -208px; }
+/* #txt3 .wrap-line3 { top: 188px; }
+#txt3 .wrap-line3 > div { top: -188px; }
+#txt3 .wrap-line4 { top: 212px; }
+#txt3 .wrap-line4 > div { top: -212px; } */
+
+#blue {
+	background: #001e50;
+	left: auto;
+	right: 0;
+	width: 0;
+}
+#logo-vertical { width: 300px; left: auto; right: 0; }
+/*  text  */
+.sprite {
+	background-image: url("img/sprite.svg");
+	background-size: 3000px 3000px;
+}
+
+#logo-horizontal { background-position: 0 0; }
+#txt1a { background-position: -320px 0; }
+#txt1b { background-position: -640px 0; }
+#txt2a { background-position: 0 -600px; }
+#txt2b { background-position: -320px -600px; }
+#txt2c { background-position: -640px -600px; }
+#txt3a { background-position: 0 -1200px; }
+#txt3b { background-position: -320px -1200px; }
+#txt3c { background-position: -640px -1200px; }
+#txt3d { background-position: -960px -1200px; }
+#logo-vertical { background-position: 0 -1800px; }
+#cta-text { background-position: -320px -1800px; }
+
+
+/*  What starts out hidden  */
+#logo,#txt1,#txt3,#logo-inline,#img2,#cta-hover-wrapper,#cta-text,#devices {
+	opacity:0;
+}
+
+/*  link hover effect  */
+#cta-button {
+	background-color: #fff;
+	width: 121px;
+	height: 36px;
+	left: 90px;
+	top: 160px;
+	border-radius: 19px;
+	transform-origin: 62px 18px;
+}
+#link #cta-hover-wrapper {
+	transform-origin: 150px 177px;
+	transition: transform 0.05s ease-in-out;
+}
+#link:hover #cta-hover-wrapper {
+	transform: scale(0.97);
+}
