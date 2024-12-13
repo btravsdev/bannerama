@@ -10,13 +10,16 @@ function frame1() {
 	var tl = gsap.timeline({ defaults: { duration: 0.75, ease: "power1.inOut" }});
   tl
 		.set('.fromTop', {y:40, opacity: 1})
+		.set(["#shadow-wrapper-txt1b", "#shadow-wrapper-txt1a"], {opacity: 0})
 		.call(animate_kenburns, ['#img1'], this, 'settingup')
 		.to("#right-bar", {x:-300, duration: 0.5 }, 'settingup')
 		.to(["#left-bar-blue","#left-bar-white"], {x:25, duration: 0.2 }, 'settingup+=0.3')
 
 		.to("#logo", { opacity: 1, duration: 0.5}, 'txt1')
 		.to("#txt1a", { y: 0}, 'txt1+=0.25')
+		.to("#shadow-wrapper-txt1a", {opacity: 0.25, duration: 1.25}, 'txt1+=0.75')
 		.to("#txt1b", { y: 0}, 'txt1+=0.75')
+		.to("#shadow-wrapper-txt1b", {opacity: 0.25, duration: 1.25}, 'txt1+=1.25')
 		.to("#txt1c", { opacity: 1}, 'txt1+=1')
 	return tl;
 };
