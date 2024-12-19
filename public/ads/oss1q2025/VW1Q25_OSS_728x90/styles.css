@@ -1,0 +1,136 @@
+/*  standard  */
+html,body,div,a,img,button {
+	margin:0;
+	padding:0;
+	border:0;
+	font-size:100%;
+	font:inherit;
+	vertical-align:baseline;
+}
+
+body {
+	font-family:sans-serif;
+	background:#fff;
+	overflow:hidden;
+	line-height:1;
+	width:728px;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+}
+div, img, button, svg {
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	display: block;
+	position: absolute;
+	top: 0; left: 0;
+	overflow:hidden;
+}
+#link {
+	cursor: pointer;
+}
+
+#container {
+	position:relative;
+	overflow:hidden;
+	width:728px;
+  height:90px;
+	background: #a9e3ff;
+}
+#border {
+	width: 100%;
+	height: 100%;
+	bottom: 0; right: 0;
+	border: 1px solid #000;
+	z-index: 100;
+}
+
+/* Logo */
+#logo-vertical {
+	width: 728px;
+	left: auto;
+	right: 0;
+}
+
+/* Special */
+#img1  {
+	width: 397px;
+	height: 200px;
+}
+#img2 {
+	width: 331px;
+	left: auto;
+	right: -331px;
+}
+#phone-wrapper {
+	width: 264px;
+	height: 220px;
+}
+#devices {
+	left: 728px;
+}
+
+/* other */
+.fromTop {
+	top: 40px;
+}
+#txt1a-crop { top: -33px;}
+#txt1a { top: 33px;}
+
+#txt2a-crop { top: -31px;}
+#txt2a { top: 31px;}
+#txt2b-crop { top: -85px;}
+#txt2b { top: 85px;}
+
+#txt3a-crop { top: -31px;}
+#txt3a { top: 31px;}
+#txt3b-crop { top: -95px;}
+#txt3b { top: 95px;}
+
+#blue {
+	background: #001e50;
+	left: auto;
+	right: 0;
+	width: 0;
+}
+/*  text  */
+.sprite {
+	background-image: url("img/sprite.svg");
+	background-size: 3000px 3000px;
+}
+
+#logo-horizontal { background-position: 0 0; }
+#txt1a { background-position: -970px 0; }
+#txt1b { background-position: -1940px 0; }
+#txt2a { background-position: 0 -250px; }
+#txt2b { background-position: -970px -250px; }
+#txt2c { background-position: -1940px -250px; }
+#txt3a { background-position: 0 -500px; }
+#txt3b { background-position: -970px -500px; }
+#txt3c { background-position: -1940px -500px; }
+#txt3d { background-position: -960px -500px; }
+#logo-vertical { background-position: 0 -1000px; }
+#cta-text { background-position: -970px -1000px; }
+
+
+/*  What starts out hidden  */
+#cta-button {
+	background-color: #fff;
+	width: 164px;
+	height: 47px;
+	top: 22px;
+	left: 388px;
+	border-radius: 23px;
+	transform-origin: 82px 23px;
+}
+#logo,#txt1,#txt2,#txt2a,#txt3,#logo-horizontal,#cta-hover-wrapper,#cta-text,#devices,#phone-wrapper {
+	opacity:0;
+}
+
+/*  link hover effect  */
+#link #cta-hover-wrapper {
+	transform-origin: 470px 46px;
+	transition: transform 0.05s ease-in-out;
+}
+#link:hover #cta-hover-wrapper {
+	transform: scale(0.97);
+}

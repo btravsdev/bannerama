@@ -1,0 +1,120 @@
+/*  standard  */
+html,body,div,a,img,svg,button {
+	margin:0;
+	padding:0;
+	border:0;
+	font-size:100%;
+	font:inherit;
+	vertical-align:baseline;
+}
+
+body {
+	font-family:sans-serif;
+	background:#fff;
+	overflow:hidden;
+	line-height:1;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+}
+div, img, button, svg {
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	display: block;
+	position: absolute;
+	top: 0; left: 0;
+	overflow:hidden;
+}
+#link {
+	cursor: pointer;
+}
+
+#container {
+	position:relative;
+	overflow:hidden;
+	width:336px;
+  height:280px;
+	background-color: #ffffff;
+	background-size: 336px 280px;
+}
+#border {
+	width: 100%;
+	height: 100%;
+	bottom: 0; right: 0;
+	border: 1px solid #001e50;
+	z-index: 100;
+}
+
+/* images */
+#img2 {
+	left: 336px;
+}
+#theroadyoureon {
+	width: 291px;
+	height: 67px;
+	top: 81px;
+	left: 20px;
+}
+
+/* other */
+.sprite-cropper {
+	overflow: hidden;
+}
+.fromTop {
+	top: 34px;
+}
+#txt1a-cropper { top: -38px;}
+#txt1a { top: 38px;}
+
+#txt2a-cropper { top: -64px;}
+#txt2a { top: 64px;}
+#txt2b-cropper { top: -39px;}
+#txt2b { top: 39px;}
+
+#txt3a-cropper { top: -63px;}
+#txt3a { top: 63px;}
+#txt3b-cropper { top: -39px;}
+#txt3b { top: 39px;}
+
+
+/*  text  */
+.sprite {
+	background-image: url("img/sprite.svg");
+	background-size: 3360px 3360px;
+}
+
+#logo { background-position: 0 0; }
+#txt1a { background-position: -336px 0; }
+#txt2a { background-position: 0 -672px; }
+#txt2b { background-position: -336px -672px; }
+#txt3a { background-position: 0 -1344px; }
+#txt3b { background-position: -336px -1344px; }
+#cta-text { background-position: 0 -2016px; }
+
+
+/*  What starts out hidden  */
+#txt1a,#txt2a,#txt2b,#txt3a,#txt3b,
+#img3,#logo,#theroadyoureon,
+#cta-hover-wrapper,#cta-text {
+	opacity:0;
+}
+
+/*  cta  */
+#cta-button {
+	background-color: #001e50;
+	width: 138px;
+	height: 40px;
+	top: 162px;
+	left: 99px;
+	border-radius: 20px;
+	transform-origin: 50% 50%;
+}
+
+/*  link hover effect  */
+#link #cta-hover-wrapper {
+	transform-origin: 167px 181px;
+	transition: transform 0.05s ease-in-out;
+}
+#link:hover #cta-hover-wrapper {
+	transform: scale(0.97);
+}
+
