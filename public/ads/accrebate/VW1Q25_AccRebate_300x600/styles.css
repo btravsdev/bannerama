@@ -47,12 +47,6 @@ div, img, button, svg {
 #img2, #img3 {
 	left: 300px;
 }
-#theroadyoureon {
-	width: 260px;
-	height: 60px;
-	top: 233px;
-	left: 18px;
-}
 
 /* other */
 .fromTop {
@@ -161,10 +155,10 @@ div, img, button, svg {
 	letter-spacing: -0.03em;
 	width: 125px;
 	height: 20px;
-	left: 61px;
+	left: 58px;
 	top: 418px;
 	z-index: 200;
-	font-size: 7px;
+	font-size: 10px;
 	text-align: left;
 	overflow: visible;
 }
