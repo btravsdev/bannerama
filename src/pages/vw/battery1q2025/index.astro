@@ -1,0 +1,12 @@
+---
+import SuiteLayout from '@layouts/SuiteLayout.astro';
+import Suite from '@components/Suite/index.astro';
+const suiteData = {
+  basePath: 'battery1q2025',
+  filename: 'VW1Q25_Battery_',
+  sizes: ['300x250']
+};
+---
+<SuiteLayout title="Battery Maintenance">
+	<Suite title="Ad Display" {suiteData} />
+</SuiteLayout>
