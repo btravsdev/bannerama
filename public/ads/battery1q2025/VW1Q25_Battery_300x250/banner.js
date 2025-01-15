@@ -1,6 +1,6 @@
 
 function animate_kenburns(img) {
-	gsap.set(img, {scale:1, rotation:0.01, z:0.1, transformOrigin: '50% 50%'})
+	gsap.set(img, {scale:1, rotation:0.01, z:0.1, transformOrigin: '80% 30%'})
 
 	var tl = gsap.timeline();
 	tl.to(img, {duration: 6, scale: 1.1, ease: 'none'});
@@ -14,24 +14,38 @@ function frame1() {
 		.set('#car-svg', {transformOrigin: '0 0',rotation:0.01, z:0.1,scale:0.86,x:180,y:-40, opacity: 1})
 		.set('#car-polygon', {transformOrigin: '0 0', x: 210, y: -370})
 
-		.to("#car-svg", {x: -34,y: 82, duration:2},'start+=0.2')
-		.to("#txt1-logo", { opacity: 1, duration: 0.5}, 'start+=0.5')
-		.to("#txt1a", { y: 0}, 'txt1+=0.2')
-		.to("#txt1b", { y: 0}, 'txt1+=0.4')
-		.to("#txt1c", { y: 0}, 'txt1+=0.6')
+		.to("#car-svg", {x: -34,y: 82, duration:2, ease: 'power3.out'},'start+=0.2')
+		.to("#txt1-logo", { opacity: 1, duration: 0.5}, 'start+=0.7')
+		.to("#txt1a", { y: 0}, 'txt1-=0.6')
+		.to("#txt1b", { y: 0}, 'txt1-=0.4')
+		.to("#txt1c", { y: 0}, 'txt1-=0.2')
 	return tl;
 };
+function lightFlickering() {
+	var tl = gsap.timeline({ defaults: { duration: 0.5, ease: "power1.inOut" }});
+	tl
+		.to("#img2", {opacity: 0,duration:0.08})
+		.to("#img2", {opacity: 1,duration:0.08})
+		.to("#img2", {opacity: 0,duration:0.08})
+		.to("#img2", {opacity: 1,duration:0.08})
+		.to("#img2", {opacity: 0.3,duration:1.25})
+		.to("#img2", {opacity: 1,duration:1.25})
+		.to("#img2", {opacity: 0.6,duration:0.75})
+		.to("#img2", {opacity: 1,duration:0.75})
+		.to("#img2", {opacity: 0.6,duration:0.4})
+		.to("#img2", {opacity: 1,duration:0.4})
+		.to("#img2", {opacity: 0.8,duration:0.25})
+		.to("#img2", {opacity: 1,duration:0.25})
+	return tl;
+}
 function frame2() {
 	var tl = gsap.timeline({ defaults: { duration: 0.5, ease: "power1.inOut" }});
 	tl
-		.to('#txt1', { opacity: 0, duration: 0.25 }, 'start')
+		.to('#txt1', { opacity: 0, duration: 0.25 }, 'start+=0.25')
 		.to("#car-svg", {x:0,y:0,scale:1,duration:1},'start')
-		.to("#car-polygon", { x: 0, y: 0, duration: 0.25}, 'start+=0.4')
-
-		.to("#img2", {opacity: 0.5,duration:0.75},'txt2')
-		.to("#img2", {opacity: 1,duration:0.75},'txt2+=0.75')
-		.to("#img2", {opacity: 0.75,duration:0.5},'txt2+=1.5')
-		.to("#img2", {opacity: 1,duration:0.5},'txt2+=2')
+		.to("#car-polygon", { x: 0, y: 0, duration: 0.25}, 'start+=0.5')
+		.call(lightFlickering, ['#img2'], this, 'start+=0.75')
+		
 		.to("#txt2a", { y: 0 }, 'txt2')
 		.to("#txt2b", { y: 0 }, 'txt2+=0.2')
 		.to("#txt2c", { y: 0 }, 'txt2+=0.4')
@@ -73,8 +87,8 @@ function masterAnimation() {
 	var tl = gsap.timeline();
 	tl
   .add(frame1())
-  .add(frame2(), "+=2")
-	.add(frame3(), "+=0.25")
+  .add(frame2(), "+=1.5")
+	.add(frame3(), "+=3")
 	.add(frame4(), "+=3.5")
 	;
 	return tl;
