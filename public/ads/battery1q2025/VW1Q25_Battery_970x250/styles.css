@@ -1,0 +1,144 @@
+/*  standard  */
+html,body,div,a,img,svg,button {
+	margin:0;
+	padding:0;
+	border:0;
+	font-size:100%;
+	font:inherit;
+	vertical-align:baseline;
+}
+
+body {
+	font-family:sans-serif;
+	background:#fff;
+	overflow:hidden;
+	line-height:1;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+}
+div, img, button, svg {
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	display: block;
+	position: absolute;
+	top: 0; left: 0;
+	overflow:hidden;
+}
+#link {
+	cursor: pointer;
+}
+
+#container {
+	position:relative;
+	overflow:hidden;
+	width:970px;
+  height:250px;
+	background-color: #f6ca01;
+}
+#border {
+	width: 100%;
+	height: 100%;
+	bottom: 0; right: 0;
+	border: 1px solid #001e50;
+	z-index: 100;
+}
+
+/* images */
+#car-svg {
+	width: 970px;
+	height: 440px;
+	top: -30px;
+}
+
+#txt3-logo-wrapper, #txt3-logo {
+	left: auto;
+	right: 0;
+}
+#txt3-logo {
+	width: 970px;
+}
+#img3-wrapper {
+	left: 100%;
+}
+
+#white-overlay {
+	background-color: white;
+}
+
+/* other */
+.fromTop {
+	top: 40px;
+}
+#txt1a-crop { top: -188px;}
+#txt1a { top: 188px;}
+#txt1b-crop { top: -151px;}	
+#txt1b { top: 151px;}
+#txt1c-crop { top: -462px;}
+#txt1c { top: 462px;}
+
+#txt2a-crop { top: -188px;}
+#txt2a { top: 188px;}
+#txt2b-crop { top: -151px;}
+#txt2b { top: 151px;}
+#txt2c-crop { top: -188px;}
+#txt2c { top: 188px;}
+#txt2d-crop { top: -151px;}
+#txt2d { top: 151px;}
+
+#txt3a-crop { top: -72px;}
+#txt3a { top: 72px;}
+#txt3b-crop { top: -49px;}
+#txt3b { top: 49px;}
+#txt3c-crop { top: -24px;}
+#txt3c { top: 24px;}
+
+
+/*  text  */
+.sprite {
+	background-image: url("img/sprite.svg");
+	background-size: 3000px 3000px;
+}
+
+#txt1a { background-position: 0 0; }
+#txt1b { background-position: -970px 0; }
+#txt1c { background-position: -1940px 0; }
+#txt2a { background-position: 0 -600px; }
+#txt2b { background-position: -970px -600px; }
+#txt2c { background-position: -1940px -600px; }
+#txt2d { background-position: -2910px -600px; }
+#txt3a { background-position: 0 -1200px; }
+#txt3b { background-position: -970px -1200px; }
+#txt3c { background-position: -1940px -1200px; }
+#logo-end { background-position: 0 -1800px; }
+#tagline { background-position: -970px -1800px; }
+#cta-text { background-position: -1940px -1800px; }
+
+
+
+/*  What starts out hidden  */
+#txt1a,#txt1b,#txt1c,#txt2a,#txt2b,#txt2c,#txt2d,#txt3a,#txt3b,#txt3c,
+#img3,#txt1-logo,#txt3-logo-wrapper,#logo-end,#white-overlay,
+#cta-hover-wrapper,#cta-text,#tagline {
+	opacity:0;
+}
+
+/*  cta  */
+#cta-button {
+	background-color: #001e50;
+	width: 145px;
+	height: 35px;
+	left: 413px;
+	top: 181px;
+	border-radius: 18px;
+	transform-origin: 50% 50%;
+}
+
+/*  link hover effect  */
+#link #cta-hover-wrapper {
+	transform-origin: 486px 198px;
+	transition: transform 0.05s ease-in-out;
+}
+#link:hover #cta-hover-wrapper {
+	transform: scale(0.97);
+}
+
