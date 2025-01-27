@@ -1,7 +1,8 @@
 ---
-const { adList } = Astro.props;
+const { title, adList } = Astro.props;
 ---
 <div class="ad-list">
+  <h1 class="ad-list__title">{title}</h1>
   <ul class="ad-list__list">
     {adList.map(ad => (
       <li class="ad-list__item">
@@ -26,6 +27,14 @@ const { adList } = Astro.props;
     background-color: rgba(255, 255, 255, 0.8);
     padding: 1rem;
     z-index: 100;
+  }
+  .ad-list__title {
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1;
+    margin: 0 0 0.5rem 0;
+    color: #231f20;
+    text-transform: uppercase;
   }
   .ad-list__list {
     list-style: none;
