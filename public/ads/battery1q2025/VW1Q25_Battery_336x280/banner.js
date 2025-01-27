@@ -50,6 +50,7 @@ function frame2() {
 		.to("#txt2b", { y: 0 }, 'txt2+=0.2')
 		.to("#txt2c", { y: 0 }, 'txt2+=0.4')
 		.to("#txt2d", { y: 0 }, 'txt2+=0.6')
+		.to("#txt2e", { opacity: 1 }, 'txt2+=1')
 	return tl;
 };
 

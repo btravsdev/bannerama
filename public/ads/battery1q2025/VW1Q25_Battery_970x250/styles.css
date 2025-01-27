@@ -80,10 +80,10 @@ div, img, button, svg {
 #txt2a { top: 188px;}
 #txt2b-crop { top: -151px;}
 #txt2b { top: 151px;}
-#txt2c-crop { top: -188px;}
+/* #txt2c-crop { top: -188px;}
 #txt2c { top: 188px;}
 #txt2d-crop { top: -151px;}
-#txt2d { top: 151px;}
+#txt2d { top: 151px;} */
 
 #txt3a-crop { top: -72px;}
 #txt3a { top: 72px;}
@@ -104,7 +104,7 @@ div, img, button, svg {
 #txt1c { background-position: -1940px 0; }
 #txt2a { background-position: 0 -600px; }
 #txt2b { background-position: -970px -600px; }
-#txt2c { background-position: -1940px -600px; }
+#txt2c { background-position: 0 -850px; }
 #txt2d { background-position: -2910px -600px; }
 #txt3a { background-position: 0 -1200px; }
 #txt3b { background-position: -970px -1200px; }

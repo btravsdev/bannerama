@@ -106,6 +106,7 @@ div, img, button, svg {
 #txt2b { background-position: -336px -672px; }
 #txt2c { background-position: -672px -672px; }
 #txt2d { background-position: -1008px -672px; }
+#txt2e { background-position: -1344px -672px; }
 #txt3a { background-position: 0 -1344px; }
 #txt3b { background-position: -336px -1344px; }
 #txt3c { background-position: -672px -1344px; }
@@ -116,7 +117,7 @@ div, img, button, svg {
 
 
 /*  What starts out hidden  */
-#txt1a,#txt1b,#txt1c,#txt2a,#txt2b,#txt2c,#txt2d,#txt3a,#txt3b,#txt3c,
+#txt1a,#txt1b,#txt1c,#txt2a,#txt2b,#txt2c,#txt2d,#txt2e,#txt3a,#txt3b,#txt3c,
 #img3,#txt1-logo,#txt3-logo-wrapper,#logo-end,#white-overlay,
 #cta-hover-wrapper,#cta-text,#tagline {
 	opacity:0;
