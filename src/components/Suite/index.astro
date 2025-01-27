@@ -21,6 +21,7 @@ interface Props {
 		basePath: string;
 		filename: string;
 		sizes: string[];
+    title: string;
 	};
 }
 
@@ -31,9 +32,15 @@ const adList = generateAdList(suiteData);
 ---
 <div id="ad-suite" class="ad-suite">
 	<AdNavigation adList={adList} />
-	<DummyBrowser>
+	<DummyBrowser title={suiteData.title} adSize={suiteData.sizes[0]}>
     <iframe id="ad-frame" class="ad-frame" width="100%" height="100%"></iframe>
   </DummyBrowser>
+  <button id="replay-button" class="replay-button" title="Replay Ad">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M12,19c-3.87,0-7-3.13-7-7s3.13-7,7-7,7,3.13,7,7" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <polygon points="19 14.13 16.52 11.65 21.48 11.65 19 14.13" fill="#231f20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </svg>
+  </button>
 </div>
 
 <style>
@@ -51,6 +58,27 @@ const adList = generateAdList(suiteData);
 		-webkit-overflow-scrolling: touch;
 		border: none;
 	}
+  .replay-button {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+  }
+
+  .replay-button:hover {
+    transform: rotate(480deg);
+  }
 </style>
 
 <script>
@@ -65,6 +93,7 @@ const adList = generateAdList(suiteData);
       // First timeline: collapse browserWrapper
       gsap.to(browserWrapper, {
         maxHeight: 0,
+        opacity: 0,
         duration: 0.25,
         onComplete: () => {
 					// Update UI state
@@ -80,7 +109,8 @@ const adList = generateAdList(suiteData);
             // Second timeline: expand browserWrapper
             gsap.to(browserWrapper, {
               maxHeight: '100vh',
-              duration: 0.25
+              duration: 0.25,
+              opacity: 1
             });
           }, 100);
         }
@@ -114,6 +144,15 @@ const adList = generateAdList(suiteData);
         link.getAttribute('data-ad-size')
       );
     });
+  });
+
+  // Add replay button functionality
+  const replayButton = document.getElementById('replay-button');
+  replayButton?.addEventListener('click', () => {
+    const adFrame = document.getElementById('ad-frame');
+    if (adFrame instanceof HTMLIFrameElement && adFrame.src) {
+      adFrame.src = adFrame.src;
+    }
   });
 </script>
 

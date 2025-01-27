@@ -18,7 +18,7 @@ const { title } = Astro.props;
 		<title>{title}</title>
 	</head>
 	<body>
-		<h1>{title}</h1>
+		<h1 class="visuallyHidden">{title}</h1>
 		<Header />
 		<slot />
 		<Footer />
@@ -73,13 +73,5 @@ const { title } = Astro.props;
 	}
 	*, ::after, ::before {
 		box-sizing: border-box;
-	}
-	h1 {
-		font-size: 9rem;
-		margin: 0;
-		color: #C6CAC6;
-		position: absolute;
-		top: -3rem;
-		left: 6rem;
 	}
 </style>

@@ -21,7 +21,8 @@ const { adList } = Astro.props;
 <style>
   .ad-list {
     position: absolute;
-    top: 6rem;
+    left: 6rem;
+    top: 0;
     background-color: rgba(255, 255, 255, 0.8);
     padding: 1rem;
     z-index: 100;
@@ -30,6 +31,9 @@ const { adList } = Astro.props;
     list-style: none;
     padding: 0;
     margin: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
   }
   .ad-list__item {
     margin-bottom: 0.25rem;
