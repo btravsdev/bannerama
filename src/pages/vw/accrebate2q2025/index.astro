@@ -1,0 +1,13 @@
+---
+import SuiteLayout from '@layouts/SuiteLayout.astro';
+import Suite from '@components/Suite/index.astro';
+const suiteData = {
+  basePath: 'accrebate2q2025',
+  filename: 'VW2Q25_AccRebate_',
+  sizes: ['300x250'],
+  title: 'Q2 Accessories Rebate'
+};
+---
+<SuiteLayout title={suiteData.title}>
+	<Suite title="Ad Display" {suiteData} />
+</SuiteLayout>
