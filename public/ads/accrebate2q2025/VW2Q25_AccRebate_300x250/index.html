@@ -10,12 +10,259 @@
       var clickTag = "https://www.vwserviceandparts.com/vw-accessory-rebate/?&utm_source=dsp&utm_medium=display&utm_campaign=VW_1Q25_AfterSales_Programmatic&utm_term=Learn_More&utm_content=Q1AccessoriesRebate";
     </script>
     
-    <link rel="stylesheet" href="styles.css">
+    <style>
+      /*  standard  */
+      html,body,div,a,img,button {
+        margin:0;
+        padding:0;
+        border:0;
+        font-size:100%;
+        font:inherit;
+        vertical-align:baseline;
+      }
 
+      body {
+        font-family:sans-serif;
+        background:#fff;
+        overflow:hidden;
+        line-height:1;
+        font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+      }
+      div, img, button, svg {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        display: block;
+        position: absolute;
+        top: 0; left: 0;
+        overflow:hidden;
+      }
+      #link {
+        cursor: pointer;
+      }
+
+      #container {
+        position:relative;
+        overflow:hidden;
+        width:300px;
+        height:250px;
+        background-color: #8bc481;
+      }
+      #border {
+        width: 100%;
+        height: 100%;
+        bottom: 0; right: 0;
+        border: 1px solid #001e50;
+        z-index: 100;
+      }
+      /* images */
+      #img3a, #img3b, #img3c {
+        top: 250px;
+      }
+
+      /* burst */
+      #burst-wrapper {
+        width: 117px;
+        height: 117px;
+      }
+
+      /* other */
+      .fromTop {
+        top: 40px;
+      }
+      #txt1a-cropper { top: -200px;}
+      #txt1a { top: 200px;}
+      #txt1b-cropper { top: -175px;}
+      #txt1b { top: 175px;}
+
+      #txt2a-cropper { top: -205px;}
+      #txt2a { top: 205px;}
+      #txt2b-cropper { top: -170px;}
+      #txt2b { top: 170px;}
+
+      #txt3a-cropper { top: -205px;}
+      #txt3a { top: 205px;}
+      #txt3b-cropper { top: -176px;}
+      #txt3b { top: 176px;}
+      #txt3c-cropper { top: -155px;}
+      #txt3c { top: 155px;}
+      #txt3d-cropper { top: -142px;}
+      #txt3d { top: 142px;}
+
+      /*  text  */
+      .sprite {
+        background-image: url("img/sprite.svg");
+        background-size: 3000px 3000px;
+      }
+
+      #logo { background-position: 0 0; }
+      #txt1a { background-position: -300px 0; }
+      #txt1b { background-position: -600px 0; }
+      #txt1c { background-position: -900px 0; }
+      #txt2a { background-position: 0 -600px; }
+      #txt2b { background-position: -300px -600px; }
+      #txt3b { background-position: 0 -1200px; }
+      #txt3c { background-position: -300px -1200px; }
+      #txt3d { background-position: -600px -1200px; }
+      #txt3e { background-position: -900px -1200px; }
+      #cta-text { background-position: 0 -1800px; }
+
+      /*  What starts out hidden  */
+      #logo,#txt1a,#txt1b,#txt1c,#txt2a,#txt2b,
+      #txt3a,#txt3b,#txt3c,#txt3d,#txt3e,
+      #cta-hover-wrapper,#cta-text,#legal-cta-button {
+        opacity:0;
+      }
+
+      /*  cta  */
+      #cta-button {
+        background-color: #ffffff;
+        width: 120px;
+        height: 35px;
+        left: 28px;
+        top: 155px;
+        border-radius: 18px;
+        transform-origin: 50% 50%;
+      }
+      /*  link hover effect  */
+      #link #cta-hover-wrapper {
+        transform-origin: 88px 173px;
+        transition: transform 0.05s ease-in-out;
+      }
+      #link:hover #cta-hover-wrapper {
+        transform: scale(0.97);
+      }
+
+      /*  legal  */
+      .live-text {
+        font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+      }
+      .button-reset {
+        border: 0;
+        border-radius: 0.25rem;
+        background: transparent;
+        color: white;
+        white-space: nowrap;
+        text-decoration: none;
+        cursor: pointer;
+        padding: 0;
+        margin: 0;
+      }
+      #legal-cta-button {
+        color: black;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        width: 125px;
+        height: 20px;
+        left: 20px;
+        top: 126px;
+        z-index: 200;
+        font-size: 7px;
+        text-align: left;
+        overflow: visible;
+      }
+      .legal-cta-button-hoverable {
+        text-decoration: underline;
+      }
+      #legal-cta-button:hover .legal-cta-button-hoverable {
+        opacity: 0.75;
+      }
+      #container .superscript {
+        vertical-align: super;
+        font-size: 0.7em;
+      }
+      #container .legal-overlay-text  .superscript {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      #legal-overlay {
+        position:absolute;
+        top: auto;
+        left: 0;
+        bottom: -100%;
+        width: 100%;
+        background:white;
+        border: 1px solid black;
+        z-index:300;
+        padding: 18px;
+      }
+      #legal-overlay-inner {
+        left: 9px;
+        width: 244px;
+        height: 250px;
+        padding-right: 20px;
+        overflow-y: auto;
+        scrollbar-width: thin; /* Firefox */
+        scrollbar-color: #aaa transparent; /* Firefox */
+      }
+
+      /* Webkit scrollbar styles */
+      #legal-overlay-inner::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      #legal-overlay-inner::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      #legal-overlay-inner::-webkit-scrollbar-thumb {
+        background-color: #aaa;
+        border-radius: 3px;
+      }
+
+      #legal-overlay-inner::-webkit-scrollbar-thumb:hover {
+        background-color: #888;
+      }
+
+      .legal-overlay-text {
+        position: relative;
+        color: black;
+        font-size:9px;
+        line-height:1.4;
+        padding: 0 0 0 1em;
+        margin: 15px 0;
+      }
+      #legal-close-button {
+        width: 30px;
+        height: 30px;
+        left: auto;
+        right: 0;
+        z-index: 400;
+        color: black;
+      }
+      #legal-close-button:hover {
+        opacity: 0.75;
+      }
+    </style>
   </head>
   <body class="loading">
 	<div id="container">
 		<a id="link" href="javascript:void(window.open(window.clickTag, '_blank')); ">
+
+		<svg id="background-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1440 1200">
+			<defs>
+				<linearGradient id="linear-gradient" x1="11.21" y1="-33.96" x2="1423.95" y2="1110.04" gradientUnits="userSpaceOnUse">
+					<stop offset="0" stop-color="#48ad3e"/>
+					<stop offset=".20" stop-color="#5cb352"/>
+					<stop offset=".34" stop-color="#74bc6a"/>
+					<stop offset=".43" stop-color="#8bc481"/>
+					<stop offset="1" stop-color="#ade5a1"/>
+				</linearGradient>
+				<radialGradient id="radial-gradient" cx="1449" cy="0" fx="1449" fy="0" r="711" gradientUnits="userSpaceOnUse">
+					<stop offset="0" stop-color="#8bc481"/>
+					<stop offset=".58" stop-color="#8bc481" stop-opacity=".72"/>
+					<stop offset="1" stop-color="#8bc481" stop-opacity="0"/>
+				</radialGradient>
+				<radialGradient id="radial-gradient1" cx="34.98" cy="1080" fx="34.98" fy="1080" r="759.04" gradientTransform="translate(31.36 15.02) scale(1.24 .95)" gradientUnits="userSpaceOnUse">
+					<stop offset="0" stop-color="#ffd100" stop-opacity="1"/>
+					<stop offset="1" stop-color="#ffd100" stop-opacity="0"/>
+				</radialGradient>
+			</defs>
+			<rect x="-9" y="-9" width="1458" height="1218" fill="url(#linear-gradient)"/>
+			<circle cx="1449" cy="0" r="711.15" fill="url(#radial-gradient)"/>
+			<ellipse cx="74.76" cy="1044.49" rx="941.75" ry="723.53" fill="url(#radial-gradient1)"/>
+		</svg>
 
 			<svg id="svg-txt1-circles" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 300 250" style="opacity: 0;">
 				<defs>
@@ -24,8 +271,8 @@
 						<use xlink:href="#txt1-circle-4" />
 					</clipPath>
 					<radialGradient id="txt1-circle-4-radial-gradient" cx="233" cy="105" fx="233" fy="105" r="168" gradientUnits="userSpaceOnUse">
-						<stop offset=".85" stop-color="#002f62" stop-opacity="0"/>
-						<stop offset="1" stop-color="#002f62"/>
+						<stop offset=".85" stop-color="#0c361e" stop-opacity="0"/>
+						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
 					<circle id="txt1-circle-3" cx="233" cy="106" r="156"/>
@@ -33,8 +280,8 @@
 						<use xlink:href="#txt1-circle-3" />
 					</clipPath>
 					<radialGradient id="txt1-circle-3-radial-gradient" cx="233" cy="105" fx="233" fy="105" r="156" gradientUnits="userSpaceOnUse">
-						<stop offset=".85" stop-color="#002f62" stop-opacity="0"/>
-						<stop offset="1" stop-color="#002f62"/>
+						<stop offset=".85" stop-color="#0c361e" stop-opacity="0"/>
+						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
 					<circle id="txt1-circle-2" cx="233" cy="105" r="143"/>
@@ -42,8 +289,8 @@
 						<use xlink:href="#txt1-circle-2" />
 					</clipPath>
 					<radialGradient id="txt1-circle-2-radial-gradient" cx="233" cy="105" fx="233" fy="105" r="143" gradientUnits="userSpaceOnUse">
-						<stop offset=".9" stop-color="#002f62" stop-opacity="0"/>
-						<stop offset="1" stop-color="#002f62"/>
+						<stop offset=".9" stop-color="#0c361e" stop-opacity="0"/>
+						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
 					<circle id="txt1-circle-1" cx="233" cy="105" r="130"/>
@@ -94,8 +341,8 @@
 						<use xlink:href="#txt2-circle-4" />
 					</clipPath>
 					<radialGradient id="txt2-circle-4-radial-gradient" cx="150" cy="250" fx="150" fy="150" r="167" gradientUnits="userSpaceOnUse">
-						<stop offset=".85" stop-color="#002f62" stop-opacity="0"/>
-						<stop offset="1" stop-color="#002f62"/>
+						<stop offset=".85" stop-color="#0c361e" stop-opacity="0"/>
+						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
 					<circle id="txt2-circle-3" cx="150" cy="250" r="155"/>
@@ -103,8 +350,8 @@
 						<use xlink:href="#txt2-circle-3" />
 					</clipPath>
 					<radialGradient id="txt2-circle-3-radial-gradient" cx="150" cy="250" fx="150" fy="150" r="155" gradientUnits="userSpaceOnUse">
-						<stop offset=".85" stop-color="#002f62" stop-opacity="0"/>
-						<stop offset="1" stop-color="#002f62"/>
+						<stop offset=".85" stop-color="#0c361e" stop-opacity="0"/>
+						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
 					<circle id="txt2-circle-2" cx="150" cy="250" r="143"/>
@@ -112,8 +359,8 @@
 						<use xlink:href="#txt2-circle-2" />
 					</clipPath>
 					<radialGradient id="txt2-circle-2-radial-gradient" cx="150" cy="250" fx="150" fy="150" r="143" gradientUnits="userSpaceOnUse">
-						<stop offset=".85" stop-color="#002f62" stop-opacity="0"/>
-						<stop offset="1" stop-color="#002f62"/>
+						<stop offset=".85" stop-color="#0c361e" stop-opacity="0"/>
+						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
 					<circle id="txt2-circle-1" cx="150" cy="250" r="130"/>
@@ -143,7 +390,11 @@
 				</g>
 			</svg>
 
-			<img id="img3" src="img/img3.png" alt="VW Mat" />
+			<div id="img3-wrapper">
+				<img id="img3a" src="img/img3a.png" alt="VW mat" />
+				<img id="img3b" src="img/img3b.png" alt="VW tire rim" />
+				<img id="img3c" src="img/img3c.png" alt="Kayak" />
+			</div>
 
 			<div id="txt3a-sizer">
 				<div id="txt2a-cropper" class="sprite-cropper">
@@ -172,36 +423,22 @@
 
 			<div id="logo" class="sprite"></div>
 
-			<svg id="burst1" class="burst" xmlns="http://www.w3.org/2000/svg" width="500" height="500" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 500 500" style="opacity: 0;">
-				<path d="M318.9,248.99v2.02c-37.31,5.11-62.73,30.35-67.88,67.4h-2.03c-5.15-37.05-30.57-62.29-67.88-67.4v-2.02c37.31-5.11,62.73-30.35,67.88-67.4h2.03c5.15,37.05,30.57,62.29,67.88,67.4" style="fill: #fff;"/>
-				<polygon id="burst1-top" points="249.72 0 250.28 0 251.02 181.59 248.98 181.59 249.72 0" style="fill: #fff;"/>
-				<polygon id="burst1-bottom" points="250.28 500 249.72 500 248.98 318.41 251.02 318.41 250.28 500" style="fill: #fff;"/>
-				<polygon id="burst1-right" points="500 249.72 500 250.28 318.41 251.02 318.41 248.98 500 249.72" style="fill: #fff;"/>
-				<polygon id="burst1-left" points="0 250.28 0 249.72 181.59 248.98 181.59 251.02 0 250.28" style="fill: #fff;"/>
-			</svg>
-			<svg id="burst2" class="burst" xmlns="http://www.w3.org/2000/svg" width="500" height="500" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 500 500" style="opacity: 0;">
-				<path d="M318.9,248.99v2.02c-37.31,5.11-62.73,30.35-67.88,67.4h-2.03c-5.15-37.05-30.57-62.29-67.88-67.4v-2.02c37.31-5.11,62.73-30.35,67.88-67.4h2.03c5.15,37.05,30.57,62.29,67.88,67.4" style="fill: #fff;"/>
-				<polygon id="burst2-top" points="249.72 0 250.28 0 251.02 181.59 248.98 181.59 249.72 0" style="fill: #fff;"/>
-				<polygon id="burst2-bottom" points="250.28 500 249.72 500 248.98 318.41 251.02 318.41 250.28 500" style="fill: #fff;"/>
-				<polygon id="burst2-right" points="500 249.72 500 250.28 318.41 251.02 318.41 248.98 500 249.72" style="fill: #fff;"/>
-				<polygon id="burst2-left" points="0 250.28 0 249.72 181.59 248.98 181.59 251.02 0 250.28" style="fill: #fff;"/>
-			</svg>
-			<svg id="burst3" class="burst" xmlns="http://www.w3.org/2000/svg" width="500" height="500" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 500 500" style="opacity: 0;">
-				<path d="M318.9,248.99v2.02c-37.31,5.11-62.73,30.35-67.88,67.4h-2.03c-5.15-37.05-30.57-62.29-67.88-67.4v-2.02c37.31-5.11,62.73-30.35,67.88-67.4h2.03c5.15,37.05,30.57,62.29,67.88,67.4" style="fill: #fff;"/>
-				<polygon id="burst3-top" points="249.72 0 250.28 0 251.02 181.59 248.98 181.59 249.72 0" style="fill: #fff;"/>
-				<polygon id="burst3-bottom" points="250.28 500 249.72 500 248.98 318.41 251.02 318.41 250.28 500" style="fill: #fff;"/>
-				<polygon id="burst3-right" points="500 249.72 500 250.28 318.41 251.02 318.41 248.98 500 249.72" style="fill: #fff;"/>
-				<polygon id="burst3-left" points="0 250.28 0 249.72 181.59 248.98 181.59 251.02 0 250.28" style="fill: #fff;"/>
-			</svg>
-			<svg id="burst4" class="burst" xmlns="http://www.w3.org/2000/svg" width="500" height="500" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 500 500" style="opacity: 0;">
-				<path d="M318.9,248.99v2.02c-37.31,5.11-62.73,30.35-67.88,67.4h-2.03c-5.15-37.05-30.57-62.29-67.88-67.4v-2.02c37.31-5.11,62.73-30.35,67.88-67.4h2.03c5.15,37.05,30.57,62.29,67.88,67.4" style="fill: #fff;"/>
-				<polygon id="burst4-top" points="249.72 0 250.28 0 251.02 181.59 248.98 181.59 249.72 0" style="fill: #fff;"/>
-				<polygon id="burst4-bottom" points="250.28 500 249.72 500 248.98 318.41 251.02 318.41 250.28 500" style="fill: #fff;"/>
-				<polygon id="burst4-right" points="500 249.72 500 250.28 318.41 251.02 318.41 248.98 500 249.72" style="fill: #fff;"/>
-				<polygon id="burst4-left" points="0 250.28 0 249.72 181.59 248.98 181.59 251.02 0 250.28" style="fill: #fff;"/>
-			</svg>
+			<div id="burst-wrapper">
+				<svg id="burst" class="burst" xmlns="http://www.w3.org/2000/svg" width="500" height="500" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 500 500" style="opacity: 0;">
+					<path d="M318.9,248.99v2.02c-37.31,5.11-62.73,30.35-67.88,67.4h-2.03c-5.15-37.05-30.57-62.29-67.88-67.4v-2.02c37.31-5.11,62.73-30.35,67.88-67.4h2.03c5.15,37.05,30.57,62.29,67.88,67.4" style="fill: #fff;"/>
+					<polygon id="burst1-top" points="249.72 0 250.28 0 251.02 181.59 248.98 181.59 249.72 0" style="fill: #fff;"/>
+					<polygon id="burst1-bottom" points="250.28 500 249.72 500 248.98 318.41 251.02 318.41 250.28 500" style="fill: #fff;"/>
+					<polygon id="burst1-right" points="500 249.72 500 250.28 318.41 251.02 318.41 248.98 500 249.72" style="fill: #fff;"/>
+					<polygon id="burst1-left" points="0 250.28 0 249.72 181.59 248.98 181.59 251.02 0 250.28" style="fill: #fff;"/>
+				</svg>
+			</div>
 		
 			<div id="border"></div>
+
+			<div id="cta-hover-wrapper">
+				<div id="cta-button"></div>
+				<div id="cta-text" class="sprite"></div>
+			</div>
 
 		</a>
 
@@ -231,7 +468,128 @@
 	</div>
 
 	<script src="https://s0.2mdn.net/ads/studio/cached_libs/gsap_3.11.5_min.js"></script>
-	<script src="perfect-scrollbar.min.js"></script>
-	<script src="banner.js"></script>
+	<script>
+		function animate_thatsAllFolks(txtNum) {
+			var tl = gsap.timeline();
+
+			tl.set(`#svg-txt${txtNum}-circles`, { opacity: 1 })
+				.from(`#txt${txtNum}-all-circles`, { y: 100, duration: 1, ease: "back.out(1.7)" }, 0)
+				.from([`#txt${txtNum}-circle-1`, `#txt${txtNum}-circle-2`, `#txt${txtNum}-circle-3`, `#txt${txtNum}-circle-4`], {
+					attr: { r: 0 },
+					y: 10,
+					duration: 0.8,
+					stagger: 0.02,
+					ease: "back.out(1)"
+				}, 0);
+
+			return tl;
+		}
+
+		function animate_removeThatsAllFolks(txtNum) {
+			var tl = gsap.timeline();
+
+			tl
+				.to(`#txt${txtNum}-all-circles`, { y: 100, duration: 0.8, ease: "back.out(1.7)" }, 0)
+				.to([`#txt${txtNum}-circle-1`, `#txt${txtNum}-circle-2`, `#txt${txtNum}-circle-3`, `#txt${txtNum}-circle-4`], {
+					attr: { r: 0 },
+					y: 10,
+					duration: 0.8,
+					stagger: 0.02,
+					ease: "back.out(1)"
+				}, 0);
+
+			return tl;
+		}
+
+		function animate_burst(yPos,xPos) {
+			var tl = gsap.timeline({ defaults: { duration: 0.75, ease: "power4.out" }});
+			tl
+				.set(`#burst-wrapper`, { y: yPos, x: xPos })
+				.set(`#burst`, { opacity: 1, scale: 0 })
+				.set(`#burst-top`, { svgOrigin: '250 182', scaleY: 0 })
+				.set(`#burst-bottom`, { svgOrigin: '250 318', scaleY: 0 })
+				.set(`#burst-right`, { svgOrigin: '318 250', scaleX: 0 })
+				.set(`#burst-left`, { svgOrigin: '182 250', scaleX: 0 })
+				.to(`#burst`, { scale: 1, opacity: 1 }, 'start')
+				.to(`#burst-top`, { scaleY: 1, duration: 2 }, 'start+=0.5')
+				.to(`#burst-bottom`, { scaleY: 1, duration: 2 }, 'start+=0.5')
+				.to(`#burst-right`, { scaleX: 1, duration: 2 }, 'start+=0.5')
+				.to(`#burst-left`, { scaleX: 1, duration: 2 }, 'start+=0.5')
+				.to(`#burst`, { scale: 0, opacity: 0 }, 'start+=1.25')
+			return tl;
+		}
+
+		function frame1() {
+			var tl = gsap.timeline({ defaults: { duration: 0.75, ease: "power1.inOut" }});
+			tl
+				.set('.fromTop', {y:40, opacity: 1})
+				.set("#txt1a", { svgOrigin: '27 44' })
+				.call(animate_thatsAllFolks, [1], this, 'txt1')
+				.to("#logo", { opacity: 1, duration: 0.5}, 'txt1')
+				.to("#txt1a", { y: 0}, 'txt1+=0.25')
+				.to("#txt1b", { y: 0}, 'txt1+=0.75')
+				.to("#txt1c", { opacity: 1}, 'txt1+=1')
+				.call(animate_burst, [72,-26], 2)
+				.call(animate_burst, [105,146], 4)
+			return tl;
+		}
+
+		function frame2() {
+			var tl = gsap.timeline({ defaults: { duration: 0.75, ease: "power1.inOut" }});
+			tl
+				.to("#txt1b", {opacity: 0 }, 'txt2')
+				.to("#logo", {opacity: 0 }, 'txt2+=0.15')
+				.to("#txt1c", {opacity: 0 }, 'txt2+=0.3')
+				.call(animate_removeThatsAllFolks, [1], this, 'txt2+=0.5')
+				.call(animate_thatsAllFolks, [2], this, 'txt2+=1.5')
+				.to("#txt2b", { y: 0 }, 'txt2+=1.25')
+				.call(animate_burst, [61,-46], 2)
+				.call(animate_burst, [156,179], 4.5);
+			return tl;
+		}
+
+		function frame3() {
+			var tl = gsap.timeline({ defaults: { duration: 0.75, ease: "power1.inOut" }});
+			tl
+				.call(animate_removeThatsAllFolks, [2], this, 'start')
+				.to("#txt2", { opacity: 0}, 'start')
+				.to(["#img3a", "#img3b", "#img3c"], { y: "-100%", duration: 0.5, stagger: 0.1}, 'txt3+=0.1')
+				.to("#txt1a", { scale: 1.07}, 'txt3+=0.3')
+				.to("#txt3b", { y: 0 }, 'txt3+=0.3')
+				.to("#txt3c", { y: 0 }, 'txt3+=0.5')
+				.to("#txt3d", { y: 0 }, 'txt3+=0.7')
+				.to("#txt3e", { opacity: 1 }, 'txt3b')
+				.to("#legal-cta-button", { opacity: 1 }, 'txt3b+=0.75')
+				.to("#cta-hover-wrapper", { opacity: 1, duration: 0.2 }, 'cta-=0.5')
+				.to('#cta-button', { scaleX: "100%", duration: .5 }, 'cta-=0.5')
+				.to("#cta-text", { opacity: 1 }, 'cta-=.25')
+			return tl;
+		}
+
+		// Legal Overlay
+		var legalOverlayReveal = gsap.timeline({ paused: true, defaults: { duration: 0.25, ease: "power1.inOut" }});
+		legalOverlayReveal.to('#legal-overlay', { top: 0 }, 'toggle');
+
+		function openLegalOverlay() {
+			legalOverlayReveal.play();
+		}
+		function closeLegalOverlay() {
+			legalOverlayReveal.reverse();
+		}
+
+		// Master Animation
+		function masterAnimation() { 		
+			var tl = gsap.timeline();
+			tl
+				.add(frame1(), "0")
+				.add(frame2(), "+=1.5")
+				.add(frame3(), "+=1.5");
+			return tl;
+		}
+
+		window.onload = function(e) {
+			window.ad = new masterAnimation();
+		};
+	</script>
   </body>
 </html>

@@ -51,3 +51,4 @@ public/**/.DS_Store
 *.log
 *.tmp
 *.temp 
+.fuse_hidden*
