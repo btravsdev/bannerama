@@ -59,6 +59,10 @@
       #img3a, #img3b, #img3c {
         top: 250px;
       }
+			.svg-image,
+			.svg-gradient {
+				mix-blend-mode: multiply;
+			}
 
       /* burst */
       #burst-wrapper {
@@ -242,36 +246,36 @@
 
 		<svg id="background-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 1440 1200">
 			<defs>
-				<linearGradient id="linear-gradient" x1="11.21" y1="-33.96" x2="1423.95" y2="1110.04" gradientUnits="userSpaceOnUse">
+				<linearGradient id="linear-gradient" x1="-165" y1="1198" x2="1247.77" y2="54" gradientTransform="translate(1294 1200) rotate(-180)" gradientUnits="userSpaceOnUse">
 					<stop offset="0" stop-color="#48ad3e"/>
-					<stop offset=".20" stop-color="#5cb352"/>
+					<stop offset=".2" stop-color="#5cb352"/>
 					<stop offset=".34" stop-color="#74bc6a"/>
 					<stop offset=".43" stop-color="#8bc481"/>
 					<stop offset="1" stop-color="#ade5a1"/>
 				</linearGradient>
-				<radialGradient id="radial-gradient" cx="1449" cy="0" fx="1449" fy="0" r="711" gradientUnits="userSpaceOnUse">
+				<radialGradient id="radial-gradient" cx="1299.16" cy="1200" fx="1299.16" fy="1200" r="711.15" gradientTransform="translate(1293.16 1200) rotate(-180)" gradientUnits="userSpaceOnUse">
 					<stop offset="0" stop-color="#8bc481"/>
 					<stop offset=".58" stop-color="#8bc481" stop-opacity=".72"/>
 					<stop offset="1" stop-color="#8bc481" stop-opacity="0"/>
 				</radialGradient>
-				<radialGradient id="radial-gradient1" cx="34.98" cy="1080" fx="34.98" fy="1080" r="759.04" gradientTransform="translate(31.36 15.02) scale(1.24 .95)" gradientUnits="userSpaceOnUse">
-					<stop offset="0" stop-color="#ffd100" stop-opacity="1"/>
+				<radialGradient id="radial-gradient1" cx="23.06" cy="144.46" fx="23.06" fy="144.46" r="758.72" gradientTransform="translate(1398.6 1178.77) rotate(-180) scale(1.24 .95)" gradientUnits="userSpaceOnUse">
+					<stop offset="0" stop-color="#ffd100"/>
 					<stop offset="1" stop-color="#ffd100" stop-opacity="0"/>
 				</radialGradient>
 			</defs>
-			<rect x="-9" y="-9" width="1458" height="1218" fill="url(#linear-gradient)"/>
-			<circle cx="1449" cy="0" r="711.15" fill="url(#radial-gradient)"/>
-			<ellipse cx="74.76" cy="1044.49" rx="941.75" ry="723.53" fill="url(#radial-gradient1)"/>
+			<rect x="-9" y="-9" width="1458" height="1218" style="fill: url(#linear-gradient);"/>
+			<circle cx="-6" cy="0" r="711.15" style="fill: url(#radial-gradient);"/>
+			<ellipse cx="1370" cy="1045" rx="941.75" ry="723.53" style="fill: url(#radial-gradient1);"/>
 		</svg>
 
-			<svg id="svg-txt1-circles" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 300 250" style="opacity: 0;">
+			<svg id="svg-txt1-circles" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 300 250" style="opacity: 0;">					
 				<defs>
-					<circle id="txt1-circle-4" cx="233" cy="105" r="168"/>
+					<circle id="txt1-circle-4" cx="233" cy="105" r="170"/>
 					<clipPath id="txt1-clippath-4">
 						<use xlink:href="#txt1-circle-4" />
 					</clipPath>
-					<radialGradient id="txt1-circle-4-radial-gradient" cx="233" cy="105" fx="233" fy="105" r="168" gradientUnits="userSpaceOnUse">
-						<stop offset=".85" stop-color="#0c361e" stop-opacity="0"/>
+					<radialGradient id="txt1-circle-4-radial-gradient" cx="233" cy="105" fx="233" fy="105" r="170" gradientUnits="userSpaceOnUse">
+						<stop offset=".93" stop-color="#0c361e" stop-opacity="0"/>
 						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
@@ -280,7 +284,7 @@
 						<use xlink:href="#txt1-circle-3" />
 					</clipPath>
 					<radialGradient id="txt1-circle-3-radial-gradient" cx="233" cy="105" fx="233" fy="105" r="156" gradientUnits="userSpaceOnUse">
-						<stop offset=".85" stop-color="#0c361e" stop-opacity="0"/>
+						<stop offset=".93" stop-color="#0c361e" stop-opacity="0"/>
 						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
@@ -289,7 +293,7 @@
 						<use xlink:href="#txt1-circle-2" />
 					</clipPath>
 					<radialGradient id="txt1-circle-2-radial-gradient" cx="233" cy="105" fx="233" fy="105" r="143" gradientUnits="userSpaceOnUse">
-						<stop offset=".9" stop-color="#0c361e" stop-opacity="0"/>
+						<stop offset=".93" stop-color="#0c361e" stop-opacity="0"/>
 						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
@@ -300,19 +304,19 @@
 				</defs>
 				<g id="txt1-all-circles">
 					<g id="txt1-circle-4-wrapper" clip-path="url(#txt1-clippath-4)">
-						<use xlink:href="#txt1-circle-4" fill="#aad6a1"/>
-						<image width="234.6" height="274.85" x="65" y="-9" opacity=".5" xlink:href="img/img1.jpg"/>
-						<use xlink:href="#txt1-circle-4" fill="url(#txt1-circle-4-radial-gradient)" mix-blend-mode="multiply" opacity=".75"/>
+						<use xlink:href="#txt1-circle-4" fill="#48ad3e"/>
+						<image class="svg-image" width="234.6" height="274.85" x="65" y="-9" opacity=".4" xlink:href="img/img1.jpg"/>
+						<use class="svg-gradient" xlink:href="#txt1-circle-4" fill="url(#txt1-circle-4-radial-gradient)" opacity=".6"/>
 					</g>
 					<g id="txt1-circle-3-wrapper" clip-path="url(#txt1-clippath-3)">
 						<use xlink:href="#txt1-circle-3" fill="#84c98b"/>
-						<image width="234.6" height="274.85" x="75" y="-22" opacity=".5" xlink:href="img/img1.jpg"/>
-						<use xlink:href="#txt1-circle-3" fill="url(#txt1-circle-3-radial-gradient)" mix-blend-mode="multiply" opacity=".75"/>
+						<image class="svg-image" width="234.6" height="274.85" x="75" y="-22" opacity=".4" xlink:href="img/img1.jpg"/>
+						<use class="svg-gradient" xlink:href="#txt1-circle-3" fill="url(#txt1-circle-3-radial-gradient)" opacity=".6"/>
 					</g>
 					<g id="txt1-circle-2-wrapper" clip-path="url(#txt1-clippath-2)">
 						<use xlink:href="#txt1-circle-2" fill="#aad6a1"/>
-						<image width="234.6" height="274.85" x="89" y="-7" opacity=".5" xlink:href="img/img1.jpg"/>
-						<use xlink:href="#txt1-circle-2" fill="url(#txt1-circle-2-radial-gradient)" mix-blend-mode="multiply" opacity=".75"/>
+						<image class="svg-image" width="234.6" height="274.85" x="89" y="-7" opacity=".4" xlink:href="img/img1.jpg"/>
+						<use class="svg-gradient" xlink:href="#txt1-circle-2" fill="url(#txt1-circle-2-radial-gradient)" opacity=".6"/>
 					</g>
 					<g id="txt1-circle-1-wrapper" clip-path="url(#txt1-clippath-1)">
 						<image id="image" width="204" height="239" x="97" y="-1" xlink:href="img/img1.jpg"/>
@@ -341,7 +345,7 @@
 						<use xlink:href="#txt2-circle-4" />
 					</clipPath>
 					<radialGradient id="txt2-circle-4-radial-gradient" cx="150" cy="250" fx="150" fy="150" r="167" gradientUnits="userSpaceOnUse">
-						<stop offset=".85" stop-color="#0c361e" stop-opacity="0"/>
+						<stop offset=".9" stop-color="#0c361e" stop-opacity="0"/>
 						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
@@ -350,7 +354,7 @@
 						<use xlink:href="#txt2-circle-3" />
 					</clipPath>
 					<radialGradient id="txt2-circle-3-radial-gradient" cx="150" cy="250" fx="150" fy="150" r="155" gradientUnits="userSpaceOnUse">
-						<stop offset=".85" stop-color="#0c361e" stop-opacity="0"/>
+						<stop offset=".9" stop-color="#0c361e" stop-opacity="0"/>
 						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
@@ -359,7 +363,7 @@
 						<use xlink:href="#txt2-circle-2" />
 					</clipPath>
 					<radialGradient id="txt2-circle-2-radial-gradient" cx="150" cy="250" fx="150" fy="150" r="143" gradientUnits="userSpaceOnUse">
-						<stop offset=".85" stop-color="#0c361e" stop-opacity="0"/>
+						<stop offset=".9" stop-color="#0c361e" stop-opacity="0"/>
 						<stop offset="1" stop-color="#0c361e"/>
 					</radialGradient>
 
@@ -370,19 +374,19 @@
 				</defs>
 				<g id="txt2-all-circles">
 					<g id="txt2-circle-4-wrapper" clip-path="url(#txt2-clippath-4)">
-						<use xlink:href="#txt2-circle-4" fill="#aad6a1"/>
-						<image width="354" height="179" x="-51" y="82" opacity=".5" xlink:href="img/img2.jpg"/>
-						<use xlink:href="#txt2-circle-4" fill="url(#txt2-circle-4-radial-gradient)" mix-blend-mode="multiply" opacity=".75"/>
+						<use xlink:href="#txt2-circle-4" fill="#48ad3e"/>
+						<image class="svg-image" width="354" height="179" x="-51" y="82" opacity=".4" xlink:href="img/img2.jpg"/>
+						<use class="svg-gradient" xlink:href="#txt2-circle-4" fill="url(#txt2-circle-4-radial-gradient)" opacity=".6"/>
 					</g>
 					<g id="txt2-circle-3-wrapper" clip-path="url(#txt2-clippath-3)">
 						<use xlink:href="#txt2-circle-3" fill="#84c98b"/>
-						<image width="354" height="179" x="-51" y="82" opacity=".5" xlink:href="img/img2.jpg"/>
-						<use xlink:href="#txt2-circle-3" fill="url(#txt2-circle-3-radial-gradient)" mix-blend-mode="multiply" opacity=".75"/>
+						<image class="svg-image" width="354" height="179" x="-51" y="82" opacity=".4" xlink:href="img/img2.jpg"/>
+						<use class="svg-gradient" xlink:href="#txt2-circle-3" fill="url(#txt2-circle-3-radial-gradient)" opacity=".6"/>
 					</g>
 					<g id="txt2-circle-2-wrapper" clip-path="url(#txt2-clippath-2)">
 						<use xlink:href="#txt2-circle-2" fill="#aad6a1"/>
-						<image width="354" height="179" x="-59" y="82" opacity=".5" xlink:href="img/img2.jpg"/>
-						<use xlink:href="#txt2-circle-2" fill="url(#txt2-circle-2-radial-gradient)" mix-blend-mode="multiply" opacity=".75"/>
+						<image class="svg-image" width="354" height="179" x="-59" y="82" opacity=".4" xlink:href="img/img2.jpg"/>
+						<use class="svg-gradient" xlink:href="#txt2-circle-2" fill="url(#txt2-circle-2-radial-gradient)" opacity=".6"/>
 					</g>
 					<g id="txt2-circle-1-wrapper" clip-path="url(#txt2-clippath-1)">
 						<image id="image" width="354" height="179" x="-63" y="82" xlink:href="img/img2.jpg"/>
