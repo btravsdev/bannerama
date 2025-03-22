@@ -430,10 +430,10 @@
 			<div id="burst-wrapper">
 				<svg id="burst" class="burst" xmlns="http://www.w3.org/2000/svg" width="500" height="500" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 500 500" style="opacity: 0;">
 					<path d="M318.9,248.99v2.02c-37.31,5.11-62.73,30.35-67.88,67.4h-2.03c-5.15-37.05-30.57-62.29-67.88-67.4v-2.02c37.31-5.11,62.73-30.35,67.88-67.4h2.03c5.15,37.05,30.57,62.29,67.88,67.4" style="fill: #fff;"/>
-					<polygon id="burst1-top" points="249.72 0 250.28 0 251.02 181.59 248.98 181.59 249.72 0" style="fill: #fff;"/>
-					<polygon id="burst1-bottom" points="250.28 500 249.72 500 248.98 318.41 251.02 318.41 250.28 500" style="fill: #fff;"/>
-					<polygon id="burst1-right" points="500 249.72 500 250.28 318.41 251.02 318.41 248.98 500 249.72" style="fill: #fff;"/>
-					<polygon id="burst1-left" points="0 250.28 0 249.72 181.59 248.98 181.59 251.02 0 250.28" style="fill: #fff;"/>
+					<polygon id="burst-top" points="249.72 0 250.28 0 251.02 181.59 248.98 181.59 249.72 0" style="fill: #fff;"/>
+					<polygon id="burst-bottom" points="250.28 500 249.72 500 248.98 318.41 251.02 318.41 250.28 500" style="fill: #fff;"/>
+					<polygon id="burst-right" points="500 249.72 500 250.28 318.41 251.02 318.41 248.98 500 249.72" style="fill: #fff;"/>
+					<polygon id="burst-left" points="0 250.28 0 249.72 181.59 248.98 181.59 251.02 0 250.28" style="fill: #fff;"/>
 				</svg>
 			</div>
 		
@@ -515,10 +515,10 @@
 				.set(`#burst-right`, { svgOrigin: '318 250', scaleX: 0 })
 				.set(`#burst-left`, { svgOrigin: '182 250', scaleX: 0 })
 				.to(`#burst`, { scale: 1, opacity: 1 }, 'start')
-				.to(`#burst-top`, { scaleY: 1, duration: 2 }, 'start+=0.5')
-				.to(`#burst-bottom`, { scaleY: 1, duration: 2 }, 'start+=0.5')
-				.to(`#burst-right`, { scaleX: 1, duration: 2 }, 'start+=0.5')
-				.to(`#burst-left`, { scaleX: 1, duration: 2 }, 'start+=0.5')
+				.to(`#burst-top`, { scaleY: 1, duration: 1.5 }, 'start+=0.05')
+				.to(`#burst-bottom`, { scaleY: 1, duration: 1.5 }, 'start+=0.05')
+				.to(`#burst-right`, { scaleX: 1, duration: 1.5 }, 'start+=0.05')
+				.to(`#burst-left`, { scaleX: 1, duration: 1.5 }, 'start+=0.05')
 				.to(`#burst`, { scale: 0, opacity: 0 }, 'start+=1.25')
 			return tl;
 		}
