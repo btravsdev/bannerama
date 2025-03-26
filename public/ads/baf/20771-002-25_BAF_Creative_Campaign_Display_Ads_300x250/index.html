@@ -131,14 +131,12 @@
       #tag2a { background-position: -900px -1200px; }
       #tag2b { background-position: -1200px -1200px; }
       #txtcta1 { background-position: 0 -1800px; }
-      #txtcta2 { background-position: -300px -1800px; }
-      #txtcta3 { background-position: -600px -1800px; }
 
       /*  What starts out hidden  */
       #txt1a,#txt1b,#txt1c,#txt1d,#txt1e,#txt1f,
 			#txt2a,#txt2b,#txt2c,#txt2d,#txt2e,#txt2f,#txt2g,
       .tag, 
-      #cta-hover-wrapper,#txtcta {
+      #cta-hover-wrapper,.txtcta {
         opacity:0;
       }
 
@@ -186,7 +184,7 @@
 				<div id="txt1f-cropper" class="sprite-cropper">
 					<div id="txt1f" class="sprite fromTop"></div>
 				</div>
-			</div>]
+			</div>
 			
 			<div id="txt2">
 				<div id="txt2a-cropper" class="sprite-cropper">
@@ -255,8 +253,6 @@
 				<div id="cta-button"></div>
 				<div id="txtcta-cropper" class="sprite-cropper">
 					<div id="txtcta1" class="sprite fromTop txtcta"></div>
-					<div id="txtcta2" class="sprite fromTop txtcta"></div>
-					<div id="txtcta3" class="sprite fromTop txtcta"></div>
 				</div>
 			</div>
 
@@ -329,8 +325,6 @@
 				.to("#cta-hover-wrapper", { opacity: 1, duration: 0.2 }, 'cta-=0.5')
 				.to('#cta-button', { scaleX: "100%", duration: .5 }, 'cta-=0.5')
 				.to("#txtcta1", { y: 0 }, 'cta-=.25')
-				.to("#txtcta2", { y: 0 }, 'cta-=.15')
-				.to("#txtcta3", { y: 0 }, 'cta+=.05')
 			return tl;
 		}
 
