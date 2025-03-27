@@ -59,13 +59,17 @@
       /* #gradient-overlay {
         top: -112px;
       } */
-       #img1 {
-        width: 264px;
-        height: 111px;
-        top: -35px;
-        left: 18px;
-        transform-origin: 150px 0px;
-       }
+      #img1 {
+      width: 264px;
+      height: 111px;
+      top: -35px;
+      left: 18px;
+      transform-origin: 150px 0px;
+      }
+
+      #txt1ab-wrapper {
+        transform-origin: 0 0;
+      }
       
       #ears {
         width: 180px;
@@ -191,9 +195,34 @@
         <img id="img1" src="img/img1.png" alt="Fan background" />
       </div>
 
+      <svg id="ears" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 300 130">
+        <defs>
+          <clipPath id="clip-ear-left">
+            <path d="M73.07,4.89l-20.02,8.58,40.77,91.54c24.32-19.31,44.34-26.46,36.47-48.63S73.07,4.89,73.07,4.89Z" fill="none"/>
+          </clipPath>
+          <clipPath id="clip-ear-right">
+            <path d="M224.69,2.75l21.46,13.59-41.89,95.12c-24.32-19.31-44.34-26.46-36.47-48.63,7.87-22.17,56.91-60.07,56.91-60.07Z" fill="none"/>
+          </clipPath>
+          <clipPath id="clip-no-ears">
+            <path d="M0,0v130h300V0H0ZM93.81,105.75L53.05,14.2l20.02-8.58s35.12-1.84,42.98,20.33,2.07,60.49-22.24,79.8ZM204.26,112.18c-24.32-19.31-46.43-56.77-38.57-78.94S224.69,3.48,224.69,3.48l21.46,13.59-41.89,95.12Z" fill="none"/>
+          </clipPath>
+        </defs>
+        <g id="ear-wrapper" clip-path="url(#clip-no-ears)">
+          <image id="image" width="300" height="130" xlink:href="img/ears.jpg"/>
+        </g>
+        <g id="ear-left" clip-path="url(#clip-ear-left)">
+          <image id="image" width="300" height="130" xlink:href="img/ears.jpg"/>
+        </g>
+        <g id="ear-right" clip-path="url(#clip-ear-right)">
+          <image id="image" width="300" height="130" xlink:href="img/ears.jpg"/>
+        </g>
+      </svg>
+
 			<div id="txt1">	
-        <div id="txt1a" class="sprite"></div>
-        <div id="txt1b" class="sprite"></div>
+        <div id="txt1ab-wrapper">
+          <div id="txt1a" class="sprite"></div>
+          <div id="txt1b" class="sprite"></div>
+        </div>
 				<div id="txt1c-cropper" class="sprite-cropper">
 					<div id="txt1c" class="sprite fromTop"></div>
 				</div>
@@ -223,29 +252,6 @@
 					<div id="txt2e" class="sprite fromTop"></div>
 				</div>
 			</div>
-
-			<svg id="ears" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 300 130">
-        <defs>
-          <clipPath id="clip-ear-left">
-            <path d="M73.07,4.89l-20.02,8.58,40.77,91.54c24.32-19.31,44.34-26.46,36.47-48.63S73.07,4.89,73.07,4.89Z" fill="none"/>
-          </clipPath>
-          <clipPath id="clip-ear-right">
-            <path d="M224.69,2.75l21.46,13.59-41.89,95.12c-24.32-19.31-44.34-26.46-36.47-48.63,7.87-22.17,56.91-60.07,56.91-60.07Z" fill="none"/>
-          </clipPath>
-          <clipPath id="clip-no-ears">
-            <path d="M0,0v130h300V0H0ZM93.81,105.75L53.05,14.2l20.02-8.58s35.12-1.84,42.98,20.33,2.07,60.49-22.24,79.8ZM204.26,112.18c-24.32-19.31-46.43-56.77-38.57-78.94S224.69,3.48,224.69,3.48l21.46,13.59-41.89,95.12Z" fill="none"/>
-          </clipPath>
-        </defs>
-        <g id="ear-wrapper" clip-path="url(#clip-no-ears)">
-          <image id="image" width="300" height="130" xlink:href="img/ears.jpg"/>
-        </g>
-        <g id="ear-left" clip-path="url(#clip-ear-left)">
-          <image id="image" width="300" height="130" xlink:href="img/ears.jpg"/>
-        </g>
-        <g id="ear-right" clip-path="url(#clip-ear-right)">
-          <image id="image" width="300" height="130" xlink:href="img/ears.jpg"/>
-        </g>
-      </svg>
 
       <div id="logo-wrapper">
         <div id="yellow-bg"></div>
@@ -305,6 +311,7 @@
         .call(imagePanning, [], 'txt1+=2.25')
         .to('#ears', {y: 65}, 'txt1+=2.25')
         .to("#txt1", {y: 0, ease: "power1.inOut", duration: .75}, 'txt1+=2.5')
+        .to("#txt1ab-wrapper", {scale: 0.66667, x: 51, y: 39, ease: "power1.inOut", duration: .75}, 'txt1+=2.5')
 				.to("#txt1c", { y: 0}, 'txt1+=2.6')
 				.to("#txt1d", { y: 0}, 'txt1+=2.7')
 				.to("#txt1e", { y: 0}, 'txt1+=2.8')
