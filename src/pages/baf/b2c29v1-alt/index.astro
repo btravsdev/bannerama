@@ -1,13 +1,13 @@
 ---
 import SuiteLayout from '@layouts/SuiteLayout.astro';
-import Suite from '@components/Suite/index.astro';
+import Alts from '@components/Alts/index.astro';
 const suiteData = {
   basePath: 'baf-alt',
   filename: '20771-002-25_BAF_Creative_Campaign_Display_Ads_',
-  sizes: ['300x250'],
-  title: 'Big Ass Fans - Version 1 Alt'
+  sizes: ['v1', 'v2', 'v3', 'v4','v5'],
+  title: 'Big Ass Fans - Other versions'
 };
 ---
 <SuiteLayout title={suiteData.title}>
-	<Suite title="Ad Display" {suiteData} />
+	<Alts title="Ad Display" {suiteData} />
 </SuiteLayout>
