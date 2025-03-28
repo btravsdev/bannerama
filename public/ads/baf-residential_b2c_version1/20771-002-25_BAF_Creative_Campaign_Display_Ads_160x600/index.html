@@ -114,8 +114,8 @@
       #txt1f-cropper { top: -162px;}
       #txt1f { top: 162px;}
 
-      /* #txt2a-cropper { top: -137px;}
-      #txt2a { top: 137px;} */
+      #txt2a-cropper { top: -276px;}
+      #txt2a { top: 276px;}
       #txt2b-cropper { top: -253px;}
       #txt2b { top: 253px;}
       #txt2c-cropper { top: -227px;}
@@ -206,7 +206,9 @@
 		<a id="link" href="javascript:void(window.open(window.clickTag, '_blank')); ">
 
       <div id="img1-wrapper">
-        <img id="img1" src="img/img1.png" alt="Fan background" />
+        <div id="img1-opacity-wrapper">
+          <img id="img1" src="img/img1.png" alt="Fan background" />
+        </div>
       </div>
 
       <svg id="ears" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 300 130">
@@ -252,7 +254,9 @@
 			</div>
 			
 			<div id="txt2">
-				<div id="txt2a" class="sprite"></div>
+				<div id="txt2a-cropper" class="sprite-cropper">
+					<div id="txt2a" class="sprite fromTop"></div>
+				</div>
 				<div id="txt2b-cropper" class="sprite-cropper">
 					<div id="txt2b" class="sprite fromTop"></div>
 				</div>
@@ -300,7 +304,7 @@
 	<script src="https://s0.2mdn.net/ads/studio/cached_libs/gsap_3.11.5_min.js"></script>
 	<script>
     function imagePanning() {
-      var tl = gsap.timeline({ defaults: { duration: 8, ease: "none" }});
+      var tl = gsap.timeline({ defaults: { duration: 10, ease: "none" }});
       tl
         .to('#img1-wrapper', {transformOrigin: "center top", scale: 1.4, }, 0);
       return tl;
@@ -315,6 +319,7 @@
         .set("#ear-left", {svgOrigin: '114 90'},0)
         .set("#ear-right", {svgOrigin: '177 94'},0)
 
+        .call(imagePanning, [], 'txt1')
 				.to("#txt1a", { opacity: 1, duration: 0.05}, 'txt1+=0.25')
         .to("#txt1b", { opacity: 1, duration: 0.05}, 'txt1+=0.35')
 
@@ -325,7 +330,6 @@
         .to(["#ear-left", "#ear-right"], {rotation: 0, duration: 0.1}, 'txt1+=1')
         
         .to('#img1', {transformOrigin: "center top", scale: 1.09, y: 5,duration: 1.5, ease: "power1.inOut"}, 'txt1+=2.25')
-        .call(imagePanning, [], 'txt1+=2.25')
         .to('#ears', {y: 100}, 'txt1+=2.25')
         .to("#txt1", {y: -35, ease: "power1.inOut", duration: .75}, 'txt1+=2.5')
         .to("#txt1ab-wrapper", {scale: 0.66667, x: 28, y: 106, ease: "power1.inOut", duration: .75}, 'txt1+=2.5')
@@ -339,15 +343,13 @@
 		function frame2() {
 			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" }});
 			tl
-        .set('#txt2', {y: 25})
+        // .set('#txt2', {y: 25})
 				.to(["#txt1a", "#txt1b", "#txt1c", "#txt1d", "#txt1e", "#txt1f"], {opacity: 0, stagger: 0.05}, 'txt2')
-				.to("#txt2a", { opacity: 1, duration: 0.05}, 'txt2+=1')
-        
-        .to("#txt2", {y: -20, ease: "power1.inOut", duration: 0.75}, 'txt2+=1.5')
-        .to("#txt2b", { y: 0}, 'txt2+=1.7')
-        .to("#txt2c", { y: 0}, 'txt2+=1.8')
-        .to("#txt2d", { y: 0}, 'txt2+=1.9')
-        .to("#txt2e", { y: 0}, 'txt2+=2')
+        .to("#txt2a", { y: 0}, 'txt2+=1')
+        .to("#txt2b", { y: 0}, 'txt2+=1.1')
+        .to("#txt2c", { y: 0}, 'txt2+=1.2')
+        .to("#txt2d", { y: 0}, 'txt2+=1.3')
+        .to("#txt2e", { y: 0}, 'txt2+=1.4')
 			return tl;
 		}
 
@@ -358,6 +360,7 @@
 				.to(["#txt2a", "#txt2b", "#txt2c", "#txt2d", "#txt2e"], { opacity: 0, stagger: 0.05}, 'txt3')
 				.to("#ears", { y: 0, duration: 3}, 'txt3+=0.25')
 				.to("#img1", { y: -100, opacity: 0, duration: 3}, 'txt3+=0.25')
+        .to("#img1-opacity-wrapper", { opacity: 0}, 'txt3+=0.25')
 				.to("#logo-wrapper", { height: '100%'}, 'txt3+=0.25')
 				.to("#logo", {scale: 1, y: 0, duration: 1.25}, 'txt3+=0.25')
 
