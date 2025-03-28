@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Big Ass Fans</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="ad.size" content="height=600,width=160">
+    <script>
+      var clickTag = "#";
+    </script>
+    
+    <style>
+      /*  standard  */
+      html,body,div,a,img,button {
+        margin:0;
+        padding:0;
+        border:0;
+        font-size:100%;
+        font:inherit;
+        vertical-align:baseline;
+      }
+
+      body {
+        font-family:sans-serif;
+        background:#fff;
+        overflow:hidden;
+        line-height:1;
+        font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+      }
+      div, img, button, svg {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        display: block;
+        position: absolute;
+        top: 0; left: 0;
+        overflow:hidden;
+      }
+      #link {
+        cursor: pointer;
+      }
+
+      #container {
+        position:relative;
+        overflow:hidden;
+        width:160px;
+        height:600px;
+        background-color: #000;
+      }
+      #border {
+        width: 100%;
+        height: 100%;
+        bottom: 0; right: 0;
+        border: 1px solid #fff;
+        z-index: 100;
+      }
+      /* images */
+      /* #gradient-overlay {
+        top: -112px;
+      } */
+      #img1 {
+        width: 340px;
+        height: 175px;
+        left: -95px;
+        top: -15px;
+      }
+
+      #txt1ab-wrapper {
+        transform-origin: 0 0;
+      }
+      
+      #ears {
+        width: 159px;
+        height: 69px;
+        left: 1px;
+        top: auto;
+        bottom: -5px;
+      }
+			#yellow-bg {
+				top: 100%;
+				background-color: #ffc425;
+			}
+
+      /* other */
+      #logo-wrapper {
+        top: auto;
+        bottom: 0;
+        height: 0;
+      }
+
+      #logo {
+        transform-origin: 80px 193px;
+      }
+      #logo-wrapper > div {
+        top: auto;
+        bottom: 0;
+        height: 600px;
+      }
+      .fromTop {
+        top: 40px;
+      }
+      .fromBottom {
+        top: -40px;
+      }
+        /* #txt1a-cropper, #txt1b-cropper { top: -129px;}
+        #txt1a, #txt1b { top: 129px;} */
+      #txt1c-cropper { top: -248px;}
+      #txt1c { top: 248px;}
+      #txt1d-cropper { top: -218px;}
+      #txt1d { top: 218px;}
+      #txt1e-cropper { top: -190px;}
+      #txt1e { top: 190px;}
+      #txt1f-cropper { top: -162px;}
+      #txt1f { top: 162px;}
+
+      /* #txt2a-cropper { top: -137px;}
+      #txt2a { top: 137px;} */
+      #txt2b-cropper { top: -253px;}
+      #txt2b { top: 253px;}
+      #txt2c-cropper { top: -227px;}
+      #txt2c { top: 227px;}
+      #txt2d-cropper { top: -203px;}
+      #txt2d { top: 203px;}
+      #txt2e-cropper { top: -179px;}
+      #txt2e { top: 179px;}
+
+      #txtcta1-cropper { top: -171px;}
+      #txtcta1 { top: 171px;}
+      #txtcta2-cropper { top: -148px;}
+      #txtcta2 { top: 148px;}
+      #txtcta3-cropper { top: -130px;}
+      #txtcta3 { top: 130px;}
+
+      /*  text  */
+      .sprite {
+        background-image: url("img/sprite.svg");
+        background-size: 3000px 3000px;
+      }
+
+      #txt1a { background-position: 0 0; }
+      #txt1b { background-position: -300px 0; }
+      #txt1c { background-position: -600px 0; }
+      #txt1d { background-position: -900px 0; }
+      #txt1e { background-position: -1200px 0; }
+      #txt1f { background-position: -1500px 0; }
+      #txt2a { background-position: 0 -600px; }
+      #txt2b { background-position: -300px -600px; }
+      #txt2c { background-position: -600px -600px; }
+      #txt2d { background-position: -900px -600px; }
+      #txt2e { background-position: -1200px -600px; }
+      #txt2f { background-position: -1500px -600px; }
+      #txt2g { background-position: -1800px -600px; }
+      #logo { background-position: 0 -1200px; }
+      #tag1a { background-position: -300px -1200px; }
+      #tag1b { background-position: -600px -1200px; }
+      #tag2a { background-position: -900px -1200px; }
+      #tag2b { background-position: -1200px -1200px; }
+      #txtcta1 { background-position: 0 -1800px; }
+      #txtcta2 { background-position: -300px -1800px; }
+      #txtcta3 { background-position: -600px -1800px; }
+
+      /*  What starts out hidden  */
+      #txt1a,#txt1b,#txt1c,#txt1d,#txt1e,#txt1f,
+			#txt2a,#txt2b,#txt2c,#txt2d,#txt2e,#txt2f,#txt2g,
+      .tag, 
+      #cta-hover-wrapper,.txtcta {
+        opacity:0;
+      }
+
+      /*  cta  */
+      #cta-button {
+        --before-position: -40%;
+        background: #000000;
+        width: 80px;
+        height: 71px;
+        left: 40px;
+        top: 407px;
+        transform-origin: 50% 50%;
+        position: relative;
+      }
+      #cta-button::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: var(--before-position);
+        width: 30px;
+        height: 200%;
+        background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(255,196,37,1) 50%, rgba(0,0,0,1) 100%);
+        transform-origin: 50% 50%;
+        transform: rotate(25deg);
+        opacity: 0.8;
+      }
+      /*  link hover effect  */
+      #link #cta-hover-wrapper {
+        transform-origin: 80px 478px;
+        transition: transform 0.05s ease-in-out;
+      }
+      #link:hover #cta-hover-wrapper {
+        transform: scale(0.97);
+      }
+    </style>
+  </head>
+  <body class="loading">
+	<div id="container">
+		<a id="link" href="javascript:void(window.open(window.clickTag, '_blank')); ">
+
+      <div id="img1-wrapper">
+        <img id="img1" src="img/img1.png" alt="Fan background" />
+      </div>
+
+      <svg id="ears" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 300 130">
+        <defs>
+          <clipPath id="clip-ear-left">
+            <path d="M73.07,4.89l-20.02,8.58,40.77,91.54c24.32-19.31,44.34-26.46,36.47-48.63S73.07,4.89,73.07,4.89Z" fill="none"/>
+          </clipPath>
+          <clipPath id="clip-ear-right">
+            <path d="M224.69,2.75l21.46,13.59-41.89,95.12c-24.32-19.31-44.34-26.46-36.47-48.63,7.87-22.17,56.91-60.07,56.91-60.07Z" fill="none"/>
+          </clipPath>
+          <clipPath id="clip-no-ears">
+            <path d="M0,0v130h300V0H0ZM93.81,105.75L53.05,14.2l20.02-8.58s35.12-1.84,42.98,20.33,2.07,60.49-22.24,79.8ZM204.26,112.18c-24.32-19.31-46.43-56.77-38.57-78.94S224.69,3.48,224.69,3.48l21.46,13.59-41.89,95.12Z" fill="none"/>
+          </clipPath>
+        </defs>
+        <g id="ear-wrapper" clip-path="url(#clip-no-ears)">
+          <image id="image" width="300" height="130" xlink:href="img/ears.jpg"/>
+        </g>
+        <g id="ear-left" clip-path="url(#clip-ear-left)">
+          <image id="image" width="300" height="130" xlink:href="img/ears.jpg"/>
+        </g>
+        <g id="ear-right" clip-path="url(#clip-ear-right)">
+          <image id="image" width="300" height="130" xlink:href="img/ears.jpg"/>
+        </g>
+      </svg>
+
+			<div id="txt1">	
+        <div id="txt1ab-wrapper">
+          <div id="txt1a" class="sprite"></div>
+          <div id="txt1b" class="sprite"></div>
+        </div>
+				<div id="txt1c-cropper" class="sprite-cropper">
+					<div id="txt1c" class="sprite fromTop"></div>
+				</div>
+				<div id="txt1d-cropper" class="sprite-cropper">
+					<div id="txt1d" class="sprite fromTop"></div>
+				</div>
+				<div id="txt1e-cropper" class="sprite-cropper">
+					<div id="txt1e" class="sprite fromTop"></div>
+				</div>
+				<div id="txt1f-cropper" class="sprite-cropper">
+					<div id="txt1f" class="sprite fromTop"></div>
+				</div>
+			</div>
+			
+			<div id="txt2">
+				<div id="txt2a" class="sprite"></div>
+				<div id="txt2b-cropper" class="sprite-cropper">
+					<div id="txt2b" class="sprite fromTop"></div>
+				</div>
+        <div id="txt2c-cropper" class="sprite-cropper">
+					<div id="txt2c" class="sprite fromTop"></div>
+				</div>
+        <div id="txt2d-cropper" class="sprite-cropper">
+					<div id="txt2d" class="sprite fromTop"></div>
+				</div>
+        <div id="txt2e-cropper" class="sprite-cropper">
+					<div id="txt2e" class="sprite fromTop"></div>
+				</div>
+			</div>
+
+      <div id="logo-wrapper">
+        <div id="yellow-bg"></div>
+        <div id="logo" class="sprite"></div>
+      </div>
+
+			<div id="txt3">
+				<div id="tag1a" class="tag sprite"></div>
+        <div id="tag1b" class="tag sprite"></div>
+        <div id="tag2a" class="tag sprite"></div>
+        <div id="tag2b" class="tag sprite"></div>
+			</div>			
+		
+			<div id="border"></div>
+
+			<div id="cta-hover-wrapper">
+				<div id="cta-button"></div>
+				<div id="txtcta1-cropper" class="sprite-cropper">
+					<div id="txtcta1" class="sprite fromTop txtcta"></div>
+				</div>
+        <div id="txtcta2-cropper" class="sprite-cropper">
+					<div id="txtcta2" class="sprite fromTop txtcta"></div>
+				</div>
+        <div id="txtcta3-cropper" class="sprite-cropper">
+					<div id="txtcta3" class="sprite fromTop txtcta"></div>
+				</div>
+			</div>
+
+		</a>
+	</div>
+
+	<script src="https://s0.2mdn.net/ads/studio/cached_libs/gsap_3.11.5_min.js"></script>
+	<script>
+    function imagePanning() {
+      var tl = gsap.timeline({ defaults: { duration: 8, ease: "none" }});
+      tl
+        .to('#img1-wrapper', {transformOrigin: "center top", scale: 1.4, }, 0);
+      return tl;
+    }
+
+
+		function frame1() {
+			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power1.out" }});
+			tl
+				.set('.fromTop', {y:40, opacity: 1},0)
+        .set('#txt1', {y: 26},0)
+        .set("#ear-left", {svgOrigin: '114 90'},0)
+        .set("#ear-right", {svgOrigin: '177 94'},0)
+
+				.to("#txt1a", { opacity: 1, duration: 0.05}, 'txt1+=0.25')
+        .to("#txt1b", { opacity: 1, duration: 0.05}, 'txt1+=0.35')
+
+        .to("#ear-left", {rotation: -5, duration: 0.2}, 'txt1+=0.6')
+        .to("#ear-right", {rotation: 5, duration: 0.2}, 'txt1+=0.6')
+        .to("#ear-left", {rotation: 5, duration: 0.2}, 'txt1+=0.8')
+        .to("#ear-right", {rotation: -5, duration: 0.2}, 'txt1+=0.8')
+        .to(["#ear-left", "#ear-right"], {rotation: 0, duration: 0.1}, 'txt1+=1')
+        
+        .to('#img1', {transformOrigin: "center top", scale: 1.09, y: 5,duration: 1.5, ease: "power1.inOut"}, 'txt1+=2.25')
+        .call(imagePanning, [], 'txt1+=2.25')
+        .to('#ears', {y: 100}, 'txt1+=2.25')
+        .to("#txt1", {y: -35, ease: "power1.inOut", duration: .75}, 'txt1+=2.5')
+        .to("#txt1ab-wrapper", {scale: 0.66667, x: 28, y: 106, ease: "power1.inOut", duration: .75}, 'txt1+=2.5')
+				.to("#txt1c", { y: 0}, 'txt1+=2.6')
+				.to("#txt1d", { y: 0}, 'txt1+=2.7')
+				.to("#txt1e", { y: 0}, 'txt1+=2.8')
+				.to("#txt1f", { y: 0}, 'txt1+=2.9');
+			return tl;
+		}
+
+		function frame2() {
+			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" }});
+			tl
+        .set('#txt2', {y: 25})
+				.to(["#txt1a", "#txt1b", "#txt1c", "#txt1d", "#txt1e", "#txt1f"], {opacity: 0, stagger: 0.05}, 'txt2')
+				.to("#txt2a", { opacity: 1, duration: 0.05}, 'txt2+=1')
+        
+        .to("#txt2", {y: -20, ease: "power1.inOut", duration: 0.75}, 'txt2+=1.5')
+        .to("#txt2b", { y: 0}, 'txt2+=1.7')
+        .to("#txt2c", { y: 0}, 'txt2+=1.8')
+        .to("#txt2d", { y: 0}, 'txt2+=1.9')
+        .to("#txt2e", { y: 0}, 'txt2+=2')
+			return tl;
+		}
+
+		function frame3() {
+			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" }});
+			tl
+        .set("#logo", {y: 100, scale: 10})
+				.to(["#txt2a", "#txt2b", "#txt2c", "#txt2d", "#txt2e"], { opacity: 0, stagger: 0.05}, 'txt3')
+				.to("#ears", { y: 0, duration: 3}, 'txt3+=0.25')
+				.to("#img1", { y: -100, opacity: 0, duration: 3}, 'txt3+=0.25')
+				.to("#logo-wrapper", { height: '100%'}, 'txt3+=0.25')
+				.to("#logo", {scale: 1, y: 0, duration: 1.25}, 'txt3+=0.25')
+
+				.to("#tag1a", { opacity: 1, duration: 0.05}, 'txt3+=1.5')
+        .to("#tag1b", { opacity: 1, duration: 0.05}, 'txt3+=1.6')
+				.to("#tag2a", { opacity: 1, duration: 0.05}, 'txt3+=2')
+				.to("#tag2b", { opacity: 1, duration: 0.05}, 'txt3+=2.1')
+				.to("#cta-hover-wrapper", { opacity: 1, duration: 0.2 }, 'cta-=0.5')
+				.to('#cta-button', { scaleX: "100%", duration: .5 }, 'cta-=0.5')
+				.to("#txtcta1", { y: 0 }, 'cta-=.25')
+        .to("#txtcta2", { y: 0 }, 'cta-=.26')
+        .to("#txtcta3", { y: 0 }, 'cta-=.27')
+        .to('#cta-button', { "--before-position": "140%", ease: "power1.inOut" }, 'shine')
+			return tl;
+		}
+
+		// Master Animation
+		function masterAnimation() { 		
+			var tl = gsap.timeline();
+			tl
+				.add(frame1(), "0")
+				.add(frame2(), "+=1.5")
+				.add(frame3(), "+=1.5");
+			return tl;
+		}
+
+		window.onload = function(e) {
+			window.ad = new masterAnimation();
+		};
+	</script>
+  </body>
+</html>
