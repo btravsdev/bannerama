@@ -180,7 +180,7 @@
 
       /*  cta  */
       #cta-button {
-        --before-position: -40%;
+        --before-position: -80%;
         background: #000000;
         width: 80px;
         height: 71px;
@@ -342,6 +342,7 @@
         .set('#txt1', {y: -15},0)
         .set("#ear-left", {svgOrigin: '114 90'},0)
         .set("#ear-right", {svgOrigin: '177 94'},0)
+        .set('#img1', {transformOrigin: 'center top', rotation:0.01, z:0.1})
 
         .call(imagePanning, [], 'txt1')
 				.to("#txt1f", { opacity: 1, duration: 0.05}, 'txt1+=0.25')
@@ -353,7 +354,7 @@
         .to("#ear-right", {rotation: -5, duration: 0.2}, 'txt1+=0.8')
         .to(["#ear-left", "#ear-right"], {rotation: 0, duration: 0.1}, 'txt1+=1')
         
-        .to('#img1', {rotation:0.01,z:0.1,transformOrigin: "center top", scale: 1.09, y: 5,duration: 1.5, ease: "power1.inOut"}, 'txt1+=2.25')
+        .to('#img1', {scale: 1.09, y: 5,duration: 1.5, ease: "power1.inOut"}, 'txt1+=2.25')
         .to('#ears', {y: 100}, 'txt1+=2.25')
         .to("#txt1", {y: -35, ease: "power1.inOut", duration: .75}, 'txt1+=2.5')
         .to("#txt1f-wrapper", {transformOrigin: "0 0", scale: 0.75, x: 21, y: 136, ease: "power1.inOut", duration: .75}, 'txt1+=2.5')
@@ -385,7 +386,7 @@
 		function frame3() {
 			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" }});
 			tl
-        .set("#logo", {y: 100, scale: 10})
+        .set("#logo", {rotation:0.01,z:0.1,y: 100, scale: 10})
 				.to(["#txt2a", "#txt2b", "#txt2c", "#txt2d", "#txt2e", "#txt2f"], { opacity: 0, stagger: 0.05}, 'txt3')
 				.to("#ears", { y: 0, duration: 3}, 'txt3+=0.25')
 				.to("#img1", { y: -100, opacity: 0, duration: 3}, 'txt3+=0.25')

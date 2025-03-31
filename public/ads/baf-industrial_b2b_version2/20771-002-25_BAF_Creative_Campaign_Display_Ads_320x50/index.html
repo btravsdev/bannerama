@@ -118,18 +118,18 @@
       #txt1i-cropper { top: -8px;}
       #txt1i { top: 8px;}
 
-      #txt2a-cropper { top: -23px;}
-      #txt2a { top: 23px;}
-      #txt2b-cropper { top: -23px;}
-      #txt2b { top: 23px;}
-      #txt2c-cropper { top: -8px;}
-      #txt2c { top: 8px;}
+      #txt2a-cropper { top: -18px;}
+      #txt2a { top: 18px;}
+      #txt2b-cropper { top: -18px;}
+      #txt2b { top: 18px;}
+      #txt2c-cropper { top: -18px;}
+      #txt2c { top: 18px;}
       #txt2d-cropper { top: -18px;}
       #txt2d { top: 18px;}
-      #txt2e-cropper { top: -8px;}
-      #txt2e { top: 8px;}
-      #txt2f-cropper { top: -8px;}
-      #txt2f { top: 8px;}
+      #txt2e-cropper { top: -18px;}
+      #txt2e { top: 18px;}
+      #txt2f-cropper { top: -18px;}
+      #txt2f { top: 18px;}
 
       /*  text  */
       .sprite {
@@ -169,7 +169,7 @@
 
       /*  cta  */
       #cta-button {
-        --before-position: -40%;
+        --before-position: -80%;
         background: #000000;
         width: 215px;
         height: 39px;
@@ -366,7 +366,7 @@
 		function frame3() {
 			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" }});
 			tl
-        .set("#logo", {y: 100,scale: 10})
+        .set("#logo", {rotation:0.01,z:0.1,y: 100,scale: 10})
 				.to(["#txt2a", "#txt2b", "#txt2c", "#txt2d", "#txt2e"], { opacity: 0, stagger: 0.05}, 'txt3')
 				.to("#ears", { y: 0, duration: 3}, 'txt3+=0.25')
 				.to("#img1", { y: -100, opacity: 0, duration: 3}, 'txt3+=0.25')

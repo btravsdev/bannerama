@@ -60,7 +60,7 @@
         width: 911px;
         height: 244px;
         left: -261px;
-        top: -6px;
+        top: -20px;
       }
 
       #txt1bc-wrapper {
@@ -70,7 +70,7 @@
       #ears {
         width: 180px;
         height: 78px;
-        left: 646px;
+        left: 656px;
         top: auto;
         bottom: -10px;
       }
@@ -173,7 +173,7 @@
 
       /*  cta  */
       #cta-button {
-        --before-position: -40%;
+        --before-position: -80%;
         background: #000000;
         width: 215px;
         height: 39px;
@@ -325,7 +325,8 @@
     function imagePanning() {
       var tl = gsap.timeline({ defaults: { duration: 10, ease: "none" }});
       tl
-        .to('#img1-wrapper', {rotation:0.01,z:0.1,transformOrigin: '192px 0',scale: 1.2, y: -15 }, 0);
+        .set('#img1-wrapper', {transformOrigin: '192px 0', rotation:0.01, z:0.1})
+        .to('#img1-wrapper', {scale: 1.2, y: -15 }, 0);
       return tl;
     }
 
@@ -379,7 +380,7 @@
 		function frame3() {
 			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" }});
 			tl
-        .set("#logo", {y: 100,scale: 10})
+        .set("#logo", {rotation:0.01,z:0.1,y: 100,scale: 10})
 				.to(["#txt2a", "#txt2b", "#txt2c", "#txt2d", "#txt2e"], { opacity: 0, stagger: 0.05}, 'txt3')
 				.to("#ears", { y: 0, duration: 3}, 'txt3+=0.25')
 				.to("#img1", { y: -100, opacity: 0, duration: 3}, 'txt3+=0.25')

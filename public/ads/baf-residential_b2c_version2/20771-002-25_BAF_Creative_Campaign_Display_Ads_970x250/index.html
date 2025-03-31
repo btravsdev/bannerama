@@ -60,7 +60,7 @@
         width: 612px;
         height: 255px;
         left: -82px;
-        top: -2px;
+        top: -12px;
       }
 
       #txt1ab-wrapper {
@@ -164,7 +164,7 @@
 
       /*  cta  */
       #cta-button {
-        --before-position: -40%;
+        --before-position: -80%;
         background: #000000;
         width: 215px;
         height: 39px;
@@ -302,9 +302,10 @@
 	<script src="https://s0.2mdn.net/ads/studio/cached_libs/gsap_3.11.5_min.js"></script>
 	<script>
     function imagePanning() {
-      var tl = gsap.timeline({ defaults: {transformOrigin: '224px 0', duration: 10, ease: "none" }});
+      var tl = gsap.timeline({ defaults: {duration: 10, ease: "none" }});
       tl
-        .to('#img1-wrapper', {scale: 1.15 }, 0);
+        .set('#img1-wrapper', {transformOrigin: '224px 0', rotation:0.01, z:0.1})
+        .to('#img1-wrapper', {scale: 1.15, y: -10 }, 0);
       return tl;
     }
 
@@ -358,7 +359,7 @@
 		function frame3() {
 			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" }});
 			tl
-        .set("#logo", {y: 100,scale: 10})
+        .set("#logo", {rotation:0.01,z:0.1,y: 100,scale: 10})
 				.to(["#txt2a", "#txt2b", "#txt2c", "#txt2d", "#txt2e"], { opacity: 0, stagger: 0.05}, 'txt3')
 				.to("#ears", { y: 0, duration: 3}, 'txt3+=0.25')
 				.to("#img1", { y: -100, opacity: 0, duration: 3}, 'txt3+=0.25')
