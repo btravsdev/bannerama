@@ -1,0 +1,13 @@
+---
+import SuiteLayout from '@layouts/SuiteLayout.astro';
+import Suite from '@components/Suite/index.astro';
+const suiteData = {
+  basePath: 'baf-industrial_b2b_version1',
+  filename: '20771-002-25_BAF_Creative_Campaign_Display_Ads_',
+  sizes: ['300x250','300x600','728x90','970x250','320x50'],
+  title: 'Big Ass Fans'
+};
+---
+<SuiteLayout title={suiteData.title}>
+	<Suite title="Ad Display" {suiteData} />
+</SuiteLayout>
