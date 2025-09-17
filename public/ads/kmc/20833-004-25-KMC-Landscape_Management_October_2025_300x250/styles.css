@@ -1,0 +1,123 @@
+/*  standard  */
+html,body,div,a,img,button {
+	margin:0;
+	padding:0;
+	border:0;
+	font-size:100%;
+	font:inherit;
+	vertical-align:baseline;
+}
+
+body {
+	font-family:sans-serif;
+	background:#fff;
+	overflow:hidden;
+	line-height:1;
+	width:300px;
+  font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+}
+div, img, button, svg {
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+	display: block;
+	position: absolute;
+	top: 0; left: 0;
+	overflow:hidden;
+}
+#link {
+	cursor: pointer;
+}
+#container {
+	position:relative;
+	overflow:hidden;
+	width:300px;
+  height:250px;
+	background: #ffffff;
+}
+#border {
+	width: 100%;
+	height: 100%;
+	bottom: 0; right: 0;
+	border: 1px solid #000;
+	z-index: 100;
+}
+
+/* special */
+#red-box {
+	width: 152px;
+	height: 152px;
+	background: #e60012;
+}
+#bg-wrap img {
+  height: 250px;
+	width: 300px;
+}
+
+/* Special */
+#cta-button {
+  width: 72px;
+  height: 33px;
+  top: 89px;
+  left: 30px;
+  background-color: #000;
+}
+
+#engine-wrap {
+	width: 285px;
+}
+#engine-wrap-inner {
+	width: 300px;
+}
+
+.hider { overflow: hidden; }
+
+#txt1a-wrap { top: -195px;}
+#txt1a { top: 195px; }
+#txt1b-wrap { top: -156px;}
+#txt1b { top: 156px; }
+#txt1c-wrap { top: -118px;}
+#txt1c { top: 118px; }
+#txt1d-wrap { top: -76px;}
+#txt1d { top: 76px; }
+
+#criticalpowera { transform-origin: 66px 54px; }
+#criticalpowerb-wrap { top: -196px;}
+#criticalpowerb { top: 196px; }
+#criticalpowerc-wrap { top: -181px;}
+#criticalpowerc { top: 181px; }
+
+#cta-text-wrap { top: -132px;}
+#cta-text { top: 132px; }
+
+
+/*  text  */
+.sprite {
+	background-image: url("img/sprite.svg");
+	background-size: 3000px 3000px;
+}
+
+#txt1a { background-position: 0 0; }
+#txt1b { background-position: -300px 0; }
+#txt1c { background-position: -600px 0; }
+#txt1d { background-position: -900px 0; }
+#logo { background-position: -1200px 0; }
+#criticalpowera { background-position: 0 -600px; }
+#criticalpowerb { background-position: -300px -600px; }
+#criticalpowerc { background-position: -600px -600px; }
+#cta-text { background-position: -900px -600px; }
+
+
+/*  What starts out hidden  */
+#txt1, #txt2, #criticalpowera, #cta-button {
+	opacity:0;
+}
+
+/*  link hover effect  */
+#link #cta-hover-wrapper {
+	transform-origin: 66px 105px;
+	transition: transform 0.05s ease-in-out;
+}
+#link:hover #cta-hover-wrapper {
+	transform: scale(0.97);
+}

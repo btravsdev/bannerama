@@ -1,0 +1,13 @@
+---
+import SuiteLayout from '@layouts/SuiteLayout.astro';
+import Suite from '@components/Suite/index.astro';
+const suiteData = {
+  basePath: 'kmc',
+  filename: '20833-004-25-KMC-Landscape_Management_October_2025_',
+  sizes: ['300x250'],
+  title: 'Landscape Management'
+};
+---
+<SuiteLayout title={suiteData.title}>
+	<Suite title="Ad Display" {suiteData} />
+</SuiteLayout>
