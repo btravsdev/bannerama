@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Big Ass Fans</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="ad.size" content="height=250,width=300">
+    <script>
+      var clickTag = "#";
+    </script>
+    
+    <style>
+      :root {
+        --ad-width: 300px;
+        --ad-height: 250px;
+      }
+      /*  standard  */
+      html,body,div,a,img,button {
+        margin:0;
+        padding:0;
+        border:0;
+        font-size:100%;
+        font:inherit;
+        vertical-align:baseline;
+      }
+
+      body {
+        font-family:sans-serif;
+        background:#fff;
+        overflow:hidden;
+        line-height:1;
+        font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Liberation Sans",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+      }
+      div, img, button, svg {
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        display: block;
+        position: absolute;
+        top: 0; left: 0;
+        overflow:hidden;
+      }
+      #link {
+        cursor: pointer;
+      }
+
+      #container {
+        position:relative;
+        overflow:hidden;
+        width:var(--ad-width);
+        height:var(--ad-height);
+        background-color: #000;
+      }
+      #border {
+        width: 100%;
+        height: 100%;
+        bottom: 0; right: 0;
+        border: 1px solid #fff;
+        z-index: 100;
+      }
+
+			#yellow-bg {
+				top: 100%;
+				background-color: #ffc425;
+			}
+
+      /* other */
+      #img-wrapper {
+        width: 600px;
+        height: 500px;
+      }
+      #img2 {
+        width: 290px;
+        height: 207px;
+        left: 267px;
+        top: -37px
+      }
+      #img-gradient-overlay {
+        width: 350px;
+        height: 100%;
+        background: linear-gradient(to right, rgba(0,0,0,0.65) 0%,rgba(0,0,0,0) 100%);
+      }
+      #logo-wrapper {
+        top: auto;
+        bottom: 0;
+        height: 0;
+      }
+      #logo {
+        transform-origin: 150px 70px;
+      }
+      #logo-wrapper > div {
+        top: auto;
+        bottom: 0;
+        height: var(--ad-height);
+      }
+      .fromTop {
+        top: 40px;
+      }
+      .fromBottom {
+        top: -40px;
+      }
+      #txt1-line1-cropper { top: -121px;}
+      #txt1a { top: 121px;}
+      #txt1-line2-cropper { top: -96px;}
+      #txt1b { top: 96px;}
+      #txt1-line3-cropper { top: -74px;}
+      #txt1c, #txt1d { top: 74px;}
+      #txt1-line4-cropper { top: -50px;}
+      #txt1e { top: 50px;}
+      #txt1-line5-cropper { top: -27px;}
+      #txt1f { top: 27px;}
+
+      #txt2-line1-cropper { top: -51px;}
+      #txt2a, #txt2b { top: 51px;}
+      #txt2-line2-cropper { top: -26px;}
+      #txt2c, #txt2d { top: 26px;}
+
+      #txtcta-cropper { top: -31px;}
+      #txtcta1, #txtcta2, #txtcta3 { top: 31px;}
+
+      /*  text  */
+      .sprite {
+        background-image: url("img/sprite.svg");
+        background-size: 3000px 3000px;
+      }
+
+      #txt1a { background-position: 0 0; }
+      #txt1b { background-position: -300px 0; }
+      #txt1c { background-position: -600px 0; }
+      #txt1d { background-position: -900px 0; }
+      #txt1e { background-position: -1200px 0; }
+      #txt1f { background-position: -1500px 0; }
+      #txt1g { background-position: -1800px 0; }
+      #txt2a { background-position: 0 -600px; }
+      #txt2b { background-position: -300px -600px; }
+      #txt2c { background-position: -600px -600px; }
+      #txt2d { background-position: -900px -600px; }
+      #txt2e { background-position: -1200px -600px; }
+      #txt2f { background-position: -1500px -600px; }
+      #logo { background-position: 0 -1200px; }
+      #tag1a { background-position: -300px -1200px; }
+      #tag1b { background-position: -600px -1200px; }
+      #tag2a { background-position: -900px -1200px; }
+      #tag2b { background-position: -1200px -1200px; }
+      #txtcta1 { background-position: 0 -1800px; }
+
+      /*  What starts out hidden  */
+      .startsOutHidden {
+        opacity:0;
+      }
+
+      /*  cta  */
+      #cta-button {
+        --before-position: -80%;
+        background: #000000;
+        width: 133px;
+        height: 24px;
+        left: 84px;
+        top: 196px;
+        transform-origin: 50% 50%;
+        position: relative;
+      }
+      #cta-button::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: var(--before-position);
+        width: 30px;
+        height: 200%;
+        background: linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(255,196,37,1) 50%, rgba(0,0,0,1) 100%);;
+        transform-origin: 50% 50%;
+        transform: rotate(25deg);
+        opacity: 0.8;
+      }
+      /*  link hover effect  */
+      #link #cta-hover-wrapper {
+        transform-origin: 150px 200px;
+        transition: transform 0.05s ease-in-out;
+      }
+      #link:hover #cta-hover-wrapper {
+        transform: scale(0.97);
+      }
+    </style>
+  </head>
+  <body class="loading">
+	<div id="container">
+		<a id="link" href="javascript:void(window.open(window.clickTag, '_blank')); ">
+
+      <div id="img-wrapper" class="startsOutHidden">
+        <img id="img1" class="startsOutHidden" src="img/img1.jpg" alt="Man with blowtorch lighting a cigarette below Big Ass fan" />
+        <div id="img-gradient-overlay"></div>
+        <img id="img2" class="startsOutHidden" src="img/img2.png" alt="White Big Ass fan" />
+      </div>
+
+			<div id="txt1" class="startsOutHidden">	
+        <div id="txt1-line1-cropper" class="sprite-cropper">
+          <div id="txt1a" class="txt1-word sprite fromTop"></div>
+        </div>
+				<div id="txt1-line2-cropper" class="sprite-cropper">
+          <div id="txt1b" class="txt1-word sprite fromTop"></div>
+				</div>
+				<div id="txt1-line3-cropper" class="sprite-cropper">
+					<div id="txt1c" class="txt1-word sprite fromTop"></div>
+          <div id="txt1d" class="txt1-word sprite fromTop"></div>
+				</div>
+        <div id="txt1-line4-cropper" class="sprite-cropper">
+          <div id="txt1e" class="txt1-word sprite fromTop"></div>
+        </div>
+        <div id="txt1-line5-cropper" class="sprite-cropper">
+          <div id="txt1f" class="txt1-word sprite fromTop"></div>
+        </div>
+			</div>
+			
+			<div id="txt2" class="startsOutHidden">
+				<div id="txt2-line1-cropper" class="sprite-cropper">
+					<div id="txt2a" class="txt2-word sprite fromTop"></div>
+          <div id="txt2b" class="txt2-word sprite fromTop"></div>
+				</div>
+				<div id="txt2-line2-cropper" class="sprite-cropper">
+					<div id="txt2c" class="txt2-word sprite fromTop"></div>
+          <div id="txt2d" class="txt2-word sprite fromTop"></div>
+				</div>
+			</div>
+
+      <div id="logo-wrapper">
+        <div id="yellow-bg"></div>
+        <div id="logo" class="sprite"></div>
+      </div>
+
+			<div id="txt3">
+				<div id="tag1a" class="tag startsOutHidden sprite"></div>
+        <div id="tag1b" class="tag startsOutHidden sprite"></div>
+        <div id="tag2a" class="tag startsOutHidden sprite"></div>
+        <div id="tag2b" class="tag startsOutHidden sprite"></div>
+			</div>
+
+			
+		
+			<div id="border"></div>
+
+			<div id="cta-hover-wrapper" class="startsOutHidden">
+				<div id="cta-button"></div>
+				<div id="txtcta-cropper" class="sprite-cropper">
+					<div id="txtcta1" class="sprite fromTop txtcta startsOutHidden"></div>
+				</div>
+			</div>
+
+		</a>
+	</div>
+
+	<script src="https://s0.2mdn.net/ads/studio/cached_libs/gsap_3.14.2_min.js"></script>
+	<script>
+		function frame1() {
+			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power1.out" }});
+			tl
+				.set('.fromTop', {y:40, opacity: 1},0)
+        .set('#txt1,#txt2', {opacity: 1})
+        .set("#img-wrapper", {opacity: 1, x: -212, scale:0.5, rotation:0.01, z:0.1, transformOrigin: '70% 0%'})
+        .set(['#img1','#img2'], {scale: 1, rotation:0.01, z:0.1})
+        .set('#img1', {opacity: 1})
+
+        // .call(kenburnsHorizontal, [], 'txt1')
+        .to("#img-wrapper", {scale:0.51, duration: 5, ease: 'none'}, 'txt1')
+        .to("#img1", {opacity: 1}, 'txt1+=0.1')
+
+				.to(["#txt1a","#txt1b","#txt1c","#txt1d","#txt1e","#txt1f"], { y: 0, stagger: 0.1}, 'txt1+=1.4')
+			return tl;
+		}
+
+		function frame2() {
+			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" }});
+			tl
+        .to("#img1", {opacity: 0, duration: 4}, 'txt2')
+        .to("#img2", {opacity: 1, duration: 3}, 'txt2+=0.25')
+        .to("#img-wrapper", {scale:1, x: -262, ease: "power1.inOut"}, 'txt2')
+        .to("#img-wrapper", {scale:1.1, duration: 5, ease: 'none'}, 'txt2+=1')
+				.to(["#txt1a","#txt1b","#txt1c","#txt1d","#txt1e","#txt1f"], {opacity: 0, stagger: 0.05}, 'txt2')
+        .to(["#txt2a","#txt2b","#txt2c","#txt2d"], { y: 0, stagger: 0.1}, 'txt2+=1')
+			return tl;
+		}
+
+		function frame3() {
+			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" }});
+			tl
+        .set("#logo", {rotation:0.01,z:0.1,y: 100,scale: 10})
+				.to(["#txt2a","#txt2b","#txt2c","#txt2d"], { opacity: 0, stagger: 0.05}, 'txt3')
+        .to("#img-wrapper", {opacity: 0}, 'txt3')
+				.to("#logo-wrapper", { height: '100%'}, 'txt3+=0.25')
+				.to("#logo", {scale: 1, y: 0, duration: 1.25}, 'txt3+=0.25')
+
+				.to("#tag1a", { opacity: 1, duration: 0.05}, 'txt3+=1.5')
+        .to("#tag1b", { opacity: 1, duration: 0.05}, 'txt3+=1.6')
+				.to("#tag2a", { opacity: 1, duration: 0.05}, 'txt3+=2')
+				.to("#tag2b", { opacity: 1, duration: 0.05}, 'txt3+=2.1')
+				.to("#cta-hover-wrapper", { opacity: 1, duration: 0.2 }, 'cta+=0.25')
+				.to('#cta-button', { scaleX: "100%", duration: .5 }, 'cta+=0.25')
+				.to("#txtcta1", { y: 0 }, 'cta+=0.5')
+        .to('#cta-button', { "--before-position": "140%", ease: "power1.inOut" }, 'shine')
+			return tl;
+		}
+
+		// Master Animation
+		function masterAnimation() { 		
+			var tl = gsap.timeline();
+			tl
+				.add(frame1(), "0")
+				.add(frame2(), "+=0.01")
+				.add(frame3(), "+=0.01");
+			return tl;
+		}
+
+		window.onload = function(e) {
+			window.ad = new masterAnimation();
+		};
+	</script>
+  </body>
+</html>

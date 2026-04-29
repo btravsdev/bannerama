@@ -1,0 +1,13 @@
+---
+import SuiteLayout from '@layouts/SuiteLayout.astro';
+import Alts from '@components/Alts/index.astro';
+const suiteData = {
+  basePath: 'baf-2026',
+  filename: '201042-26-BAF-2026_Display_B2C_',
+  sizes: ['v1', 'v2', 'v3'],
+  title: 'Big Ass Fans'
+};
+---
+<SuiteLayout title={suiteData.title}>
+	<Alts title="Ad Display" {suiteData} />
+</SuiteLayout>
