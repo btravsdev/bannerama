@@ -66,15 +66,10 @@
 			}
 
       /* other */
-      #img-wrapper {
+      #img1-wrapper,
+      #img2-wrapper {
         width: 600px;
         height: 500px;
-      }
-      #img2 {
-        width: 290px;
-        height: 207px;
-        left: 267px;
-        top: -37px
       }
       #img-gradient-overlay {
         width: 350px;
@@ -187,10 +182,14 @@
 	<div id="container">
 		<a id="link" href="javascript:void(window.open(window.clickTag, '_blank')); ">
 
-      <div id="img-wrapper" class="startsOutHidden">
+      <div id="img1-wrapper" class="startsOutHidden">
         <img id="img1" class="startsOutHidden" src="img/img1.jpg" alt="Man with blowtorch lighting a cigarette below Big Ass fan" />
         <div id="img-gradient-overlay"></div>
-        <img id="img2" class="startsOutHidden" src="img/img2.png" alt="White Big Ass fan" />
+      </div>
+      <div id="img2-wrapper">
+        <div id="img2-vertical-movement">
+          <img id="img2" class="startsOutHidden" src="img/img2.png" alt="White Big Ass fan" />
+        </div>
       </div>
 
 			<div id="txt1" class="startsOutHidden">	
@@ -256,12 +255,13 @@
 			tl
 				.set('.fromTop', {y:40, opacity: 1},0)
         .set('#txt1,#txt2', {opacity: 1})
-        .set("#img-wrapper", {opacity: 1, x: -212, scale:0.5, rotation:0.01, z:0.1, transformOrigin: '70% 0%'})
+        .set("#img1-wrapper", {opacity: 1, x: -212, scale:0.5, rotation:0.01, z:0.1, transformOrigin: '70% 0%'})
+        .set("#img2-wrapper", {x: -151, scale:0.5, rotation:0.01, z:0.1, transformOrigin: '50% 0%'})
+        .set("#img2-vertical-movement", {y: -110, scale:1.01, rotation:0.01, z:0.1, transformOrigin: '0 0'})
         .set(['#img1','#img2'], {scale: 1, rotation:0.01, z:0.1})
         .set('#img1', {opacity: 1})
 
-        // .call(kenburnsHorizontal, [], 'txt1')
-        .to("#img-wrapper", {scale:0.53, duration: 5, ease: 'none'}, 'txt1')
+        .to("#img1-wrapper", {scale:0.52, duration: 5, ease: 'none'}, 'txt1')
         .to("#img1", {opacity: 1}, 'txt1+=0.1')
 
 				.to(["#txt1a","#txt1b","#txt1c","#txt1d","#txt1e","#txt1f"], { y: 0, stagger: 0.1}, 'txt1+=1.4')
@@ -269,12 +269,12 @@
 		}
 
 		function frame2() {
-			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" }});
+			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power1.out" }});
 			tl
-        .to("#img1", {opacity: 0, duration: 4}, 'txt2')
-        .to("#img2", {opacity: 1, duration: 3}, 'txt2+=0.25')
-        .to("#img-wrapper", {scale:1, x: -232, ease: "power1.inOut"}, 'txt2')
-        .to("#img-wrapper", {scale:1.3, y: -10, x: -222, duration: 5, ease: 'none'}, 'txt2+=1')
+      .to("#img1-wrapper", {opacity: 0, duration: 2}, 'txt2')
+        .to("#img2", {opacity: 1, duration: 2}, 'txt2+=0.25')
+        .to("#img2-wrapper", {scale:0.54, duration: 5, ease: 'none'}, 'txt2')
+        .to("#img2-vertical-movement", {y: 0, duration: 1.5}, 'txt2')
 				.to(["#txt1a","#txt1b","#txt1c","#txt1d","#txt1e","#txt1f"], {opacity: 0, stagger: 0.05}, 'txt2')
         .to(["#txt2a","#txt2b","#txt2c","#txt2d"], { y: 0, stagger: 0.1}, 'txt2+=1')
 			return tl;
@@ -285,7 +285,7 @@
 			tl
         .set("#logo", {rotation:0.01,z:0.1,y: 100,scale: 10})
 				.to(["#txt2a","#txt2b","#txt2c","#txt2d"], { opacity: 0, stagger: 0.05}, 'txt3')
-        .to("#img-wrapper", {opacity: 0}, 'txt3')
+        .to("#img2-wrapper", {opacity: 0}, 'txt3')
 				.to("#logo-wrapper", { height: '100%'}, 'txt3+=0.25')
 				.to("#logo", {scale: 1, y: 0, duration: 1.25}, 'txt3+=0.25')
 
