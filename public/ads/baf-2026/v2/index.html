@@ -106,10 +106,12 @@
       #txt1-line5-cropper { top: -27px;}
       #txt1f { top: 27px;}
 
-      #txt2-line1-cropper { top: -51px;}
-      #txt2a, #txt2b { top: 51px;}
-      #txt2-line2-cropper { top: -26px;}
-      #txt2c, #txt2d { top: 26px;}
+      #txt2-line1-cropper { top: -74px;}
+      #txt2a, #txt2b { top: 74px;}
+      #txt2-line2-cropper { top: -51px;}
+      #txt2c, #txt2d, #txt2e { top: 51px;}
+      #txt2-line3-cropper { top: -26px;}
+      #txt2f, #txt2g { top: 26px;}
 
       #txtcta-cropper { top: -31px;}
       #txtcta1, #txtcta2, #txtcta3 { top: 31px;}
@@ -133,6 +135,7 @@
       #txt2d { background-position: -900px -600px; }
       #txt2e { background-position: -1200px -600px; }
       #txt2f { background-position: -1500px -600px; }
+      #txt2g { background-position: -1800px -600px; }
       #logo { background-position: 0 -1200px; }
       #tag1a { background-position: -300px -1200px; }
       #tag1b { background-position: -600px -1200px; }
@@ -219,6 +222,11 @@
 				<div id="txt2-line2-cropper" class="sprite-cropper">
 					<div id="txt2c" class="txt2-word sprite fromTop"></div>
           <div id="txt2d" class="txt2-word sprite fromTop"></div>
+          <div id="txt2e" class="txt2-word sprite fromTop"></div>
+				</div>
+        <div id="txt2-line3-cropper" class="sprite-cropper">
+          <div id="txt2f" class="txt2-word sprite fromTop"></div>
+          <div id="txt2g" class="txt2-word sprite fromTop"></div>
 				</div>
 			</div>
 
@@ -276,7 +284,7 @@
         .to("#img2-wrapper", {scale:0.54, duration: 5, ease: 'none'}, 'txt2')
         .to("#img2-vertical-movement", {y: 0, duration: 1.5}, 'txt2')
 				.to(["#txt1a","#txt1b","#txt1c","#txt1d","#txt1e","#txt1f"], {opacity: 0, stagger: 0.05}, 'txt2')
-        .to(["#txt2a","#txt2b","#txt2c","#txt2d"], { y: 0, stagger: 0.1}, 'txt2+=1')
+        .to(["#txt2a","#txt2b","#txt2c","#txt2d","#txt2e","#txt2f","#txt2g"], { y: 0, stagger: 0.1}, 'txt2+=1')
 			return tl;
 		}
 
@@ -284,7 +292,7 @@
 			var tl = gsap.timeline({ defaults: { duration: 1, ease: "power3.out" }});
 			tl
         .set("#logo", {rotation:0.01,z:0.1,y: 100,scale: 10})
-				.to(["#txt2a","#txt2b","#txt2c","#txt2d"], { opacity: 0, stagger: 0.05}, 'txt3')
+				.to(["#txt2a","#txt2b","#txt2c","#txt2d","#txt2e","#txt2f","#txt2g"], { opacity: 0, stagger: 0.05}, 'txt3')
         .to("#img2-wrapper", {opacity: 0}, 'txt3')
 				.to("#logo-wrapper", { height: '100%'}, 'txt3+=0.25')
 				.to("#logo", {scale: 1, y: 0, duration: 1.25}, 'txt3+=0.25')
